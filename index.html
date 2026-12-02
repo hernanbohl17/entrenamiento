@@ -130,6 +130,10 @@ main{max-width:960px; margin:0 auto; padding:24px 16px 80px;}
 .subcard h3{margin:0 0 4px; font-size:1.02rem; line-height:1.25;}
 .subcard p{margin:0; font-size:.82rem; color:var(--text-dim); line-height:1.4;}
 .subcard .sc-go{flex:0 0 22px; width:22px; overflow:hidden; color:var(--text-faint); font-size:22px;}
+.subcard.current{border-color:var(--accent); background:linear-gradient(180deg, rgba(255,69,0,.07), var(--card));}
+.subcard .sc-now{display:inline-block; font-size:.66rem; font-weight:700; letter-spacing:.05em;
+  text-transform:uppercase; background:var(--accent); color:#1f0f0b; border-radius:4px;
+  padding:2px 7px; margin-bottom:5px;}
 .subback{display:inline-flex; align-items:center; gap:5px; background:none;
   border:1px solid var(--card-border); color:var(--text-dim); border-radius:var(--radius-btn);
   padding:7px 13px 7px 9px; font-size:.82rem; font-family:inherit; cursor:pointer; margin-bottom:16px;}
@@ -544,47 +548,102 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 
 <!-- ===================== JUMP ATTACK ===================== -->
 <section class="tab" id="tab-jump">
-  <h2 class="section-title">Jump Attack</h2>
-  <p class="section-sub">Programa principal de salto — <b>12 semanas reales</b> (90 días), en 3 fases: Fuego, Fuerza y Vuelo. Cada fase dura 4 semanas: 3 semanas de trabajo + 1 semana de descarga.</p>
 
-  <div class="eli5">
-    Este programa dura 3 meses (90 días), como 12 semanas seguidas. Se divide en 3 partes de 4 semanas cada una:<br><br>
-    🔥 <b>Mes 1 — Fuego:</b> aprendemos a sostener posiciones, como una estatua que tiembla un poquito.<br>
-    💪 <b>Mes 2 — Fuerza:</b> juntamos sostener + saltar, para que el cuerpo aprenda a explotar.<br>
-    🚀 <b>Mes 3 — Vuelo:</b> todo más rápido y más explosivo, como si tuvieras resortes en las piernas.<br><br>
-    Entrenás <b>Lunes, Martes, Jueves y Viernes</b>. Miércoles, Sábado y Domingo son de descanso — pero podés jugar a tu deporte, no te quedes en el sillón. Cada 4 semanas hay una <b>semana más suave</b> (de descarga) para que el cuerpo se recupere: ahí NO se levanta peso, solo se juega y se mueve.
+  <!-- ---------- MENÚ ---------- -->
+  <div class="submenu" data-menu="jump">
+    <h2 class="section-title">Jump Attack</h2>
+    <p class="section-sub">12 semanas, 3 fases. Entrenás lunes, martes, jueves y viernes.</p>
+
+    <div class="today-card" id="todayCard">
+      <div class="label">Hoy te corresponde</div>
+      <h2 id="todayTitle">—</h2>
+      <p id="todaySub">Abrí el calendario y cargá tu fecha de inicio.</p>
+    </div>
+
+    <div class="porque" id="calBox">
+      <button class="porque-toggle">Calendario de 12 semanas <span class="material-symbols-outlined chev">expand_more</span></button>
+      <div class="porque-body"><div class="porque-inner">
+        <div class="calc-box">
+          <label>¿Cuándo vas a comenzar el programa?</label>
+          <input type="date" id="startDate">
+          <button onclick="buildCalendar()">Calcular calendario</button>
+        </div>
+        <div class="legend">
+          <span><span class="dot" style="background:#C41E3A"></span>Fuego (sem 1–4)</span>
+          <span><span class="dot" style="background:#3BA7FF"></span>Fuerza (sem 5–8)</span>
+          <span><span class="dot" style="background:#B26BFF"></span>Vuelo (sem 9–12)</span>
+          <span><span class="dot" style="background:#2A2E36"></span>Descanso</span>
+          <span><span class="dot" style="background:#3A3120"></span>Descarga</span>
+        </div>
+        <div id="calendarOut" class="phases-container"></div>
+      </div></div>
+    </div>
+
+    <button class="subcard" data-open="jump-f1" data-phase="fuego">
+      <span class="sc-icon"><span class="material-symbols-outlined">local_fire_department</span></span>
+      <span class="sc-body"><span class="sc-meta">Semanas 1 a 4</span><h3>Fase 1 · Fuego</h3>
+      <p>Aprender a sostener posiciones. Aguantás quieto cada vez más tiempo.</p></span>
+      <span class="sc-go material-symbols-outlined">chevron_right</span>
+    </button>
+
+    <button class="subcard" data-open="jump-f2" data-phase="fuerza">
+      <span class="sc-icon"><span class="material-symbols-outlined">fitness_center</span></span>
+      <span class="sc-body"><span class="sc-meta">Semanas 5 a 8</span><h3>Fase 2 · Fuerza</h3>
+      <p>Sostener + saltar en la misma serie. El aguante baja, la explosión sube.</p></span>
+      <span class="sc-go material-symbols-outlined">chevron_right</span>
+    </button>
+
+    <button class="subcard" data-open="jump-f3" data-phase="vuelo">
+      <span class="sc-icon"><span class="material-symbols-outlined">rocket_launch</span></span>
+      <span class="sc-body"><span class="sc-meta">Semanas 9 a 12</span><h3>Fase 3 · Vuelo</h3>
+      <p>Todo contra reloj. Máximas repeticiones en ventanas cada vez más cortas.</p></span>
+      <span class="sc-go material-symbols-outlined">chevron_right</span>
+    </button>
+
+    <p class="hoy-nota" style="margin-top:18px">Miércoles, sábado y domingo son de descanso: jugá tu deporte, no te quedes en el sillón. La última semana de cada fase es de descarga — no se levanta peso.</p>
   </div>
 
-  <div class="calc-box">
-    <label>¿Cuándo vas a comenzar el programa?</label>
-    <input type="date" id="startDate">
-    <button onclick="buildCalendar()">Calcular calendario (12 semanas)</button>
-  </div>
+  <!-- ---------- FASE 1 ---------- -->
+  <div class="subview" id="sub-jump-f1" hidden>
+    <button class="subback" data-back="jump"><span class="material-symbols-outlined">arrow_back</span> Jump Attack</button>
+    <h2 class="section-title">Fase 1 · Fuego</h2>
+    <p class="section-sub">Semanas 1 a 4. La semana 4 es descarga.</p>
 
-  <div class="today-card" id="todayCard">
-    <div class="label">Hoy te corresponde</div>
-    <h2 id="todayTitle">—</h2>
-    <p id="todaySub">Elegí una fecha de inicio para ver tu calendario.</p>
-  </div>
+    <div class="hoy">
+      <div class="hoy-label">Día 1 y 4 — Piernas (lunes y jueves)</div>
+      <p class="hoy-nota" style="margin-top:0">5 secuencias en orden, sin cortar. Cada una es siempre igual:<br>
+      <b>Hidrantes → Hold → Bomba → Estiramiento</b>, repitiendo 3 veces el bloque hold/bomba.</p>
+      <div class="table-wrap"><table class="mini fit"><thead><tr><th>Semana</th><th>Hold</th><th>Bomba</th></tr></thead><tbody>
+        <tr><td>1</td><td>60 seg</td><td>15 reps</td></tr>
+        <tr><td>2</td><td>90 seg</td><td>10 reps</td></tr>
+        <tr><td>3</td><td>120 seg</td><td>5 reps</td></tr>
+        <tr><td>4</td><td colspan="2">Descarga</td></tr>
+      </tbody></table></div>
+      <div class="table-wrap"><table class="mini fit"><tbody>
+        <tr><td>1</td><td>Sentadilla de puntillas</td></tr>
+        <tr><td>2</td><td>Estocada</td></tr>
+        <tr><td>3</td><td>Estocada búlgara elevada</td></tr>
+        <tr><td>4</td><td>Peso muerto piernas rectas</td></tr>
+        <tr><td>5</td><td>V-Up</td></tr>
+      </tbody></table></div>
+    </div>
 
-  <div class="legend">
-    <span><span class="dot" style="background:#FF6B35"></span>Fase 1 · Fuego (sem 1–4)</span>
-    <span><span class="dot" style="background:#3BA7FF"></span>Fase 2 · Fuerza (sem 5–8)</span>
-    <span><span class="dot" style="background:#B26BFF"></span>Fase 3 · Vuelo (sem 9–12)</span>
-    <span><span class="dot" style="background:#2A2E36"></span>Descanso (Mié/Sáb/Dom)</span>
-    <span><span class="dot" style="background:#3A3120"></span>Semana de descarga</span>
-  </div>
+    <div class="hoy">
+      <div class="hoy-label">Día 2 y 5 — Cuerpo total (martes y viernes)</div>
+      <p class="hoy-nota" style="margin-top:0">7 holds encadenados, sin estiramiento entre medio.<br>
+      <b>Semana 1: 30s · Semana 2: 60s · Semana 3: 90s · Semana 4: descarga.</b></p>
+      <div class="table-wrap"><table class="mini fit"><tbody>
+        <tr><td>1</td><td>Mantener la flexión</td></tr>
+        <tr><td>2</td><td>Soporte de dominada</td></tr>
+        <tr><td>3</td><td>Soporte aéreo</td></tr>
+        <tr><td>4</td><td>Mantener el bícep</td></tr>
+        <tr><td>5</td><td>Mantener la flexión de tríceps</td></tr>
+        <tr><td>6</td><td>Soporte de tablón de rana</td></tr>
+        <tr><td>7</td><td>Plancha lateral (cada lado)</td></tr>
+      </tbody></table></div>
+    </div>
 
-  <div id="calendarOut" class="phases-container"></div>
-
-  <!-- FASE 1 -->
-  <div class="phase-header"><span class="phase-pill fuego">Fase 1 · Fuego</span><h3 style="margin:0">Semanas 1 a 4</h3></div>
-  <p class="section-sub">Piernas Implacables (Día 1 y 4) + Cuerpo Total Implacable (Día 2 y 5). La Semana 4 es descarga.</p>
-
-  <div class="eli5"><b>Cómo se arma cada día — fácil</b>
-  <u>Día de piernas (Lun/Jue):</u> 5 secuencias, una atrás de la otra sin cortar. Cada secuencia siempre es igual: <b>Hidrantes</b> (despertás el glúteo) → <b>Hold</b> (te quedás quieto sosteniendo) → <b>Bomba</b> (movimientos cortitos en el mismo lugar) → <b>estiramiento</b>. Repetís 3 veces cada bloque hold/bomba.<br><br>
-  <u>Día de cuerpo entero (Mar/Vie):</u> 7 ejercicios de "quedarse quieto sosteniendo" (holds), uno atrás del otro, sin estiramiento entre medio. El tiempo que aguantás sube cada semana.</div>
-
+    <h2 class="section-title">Cómo se hace cada uno</h2>
   <div class="day-header">Día 1 y 4 — Piernas Implacables (Secuencias 1 a 5, en orden)</div>
 
   <div class="card">
@@ -697,14 +756,42 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <div class="card"><img src="images/ja-f1-tb-5-triceps-hold.png" alt="Mantener tríceps"><h3>5. Mantener la flexión de tríceps</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codos apuntando hacia atrás (no hacia los costados), sostené el ángulo medio de extensión sin que el codo se abra.</p></div>
   <div class="card"><img src="images/ja-f1-tb-6-rana-hold.png" alt="Soporte tablón de rana"><h3>6. Soporte de tablón de rana</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Rodillas abiertas hacia los costados con los pies juntos, cadera baja y controlada, core firme.</p></div>
   <div class="card"><img src="images/ja-f1-tb-7-lateral-hold.png" alt="Plancha lateral"><h3>7. Soporte en plancha lateral</h3><div class="tags"><span class="tag">30/60/90s x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera elevada en línea recta con el torso, no dejes que se hunda. Repetí el tiempo completo de cada lado.</p></div>
+  </div>
 
-  <!-- FASE 2 -->
-  <div class="phase-header"><span class="phase-pill fuerza">Fase 2 · Fuerza</span><h3 style="margin:0">Semanas 5 a 8 — Piernas de Poder</h3></div>
-  <p class="section-sub">Acá se combina pesas + salto en la misma secuencia (superserie). El hold ahora <b>baja</b> de tiempo semana a semana mientras el ejercicio explosivo se vuelve más intenso — el cuerpo llega "precansado" al salto para aprender a ser explosivo bajo fatiga. Semana 8 es descarga.</p>
+  <!-- ---------- FASE 2 ---------- -->
+  <div class="subview" id="sub-jump-f2" hidden>
+    <button class="subback" data-back="jump"><span class="material-symbols-outlined">arrow_back</span> Jump Attack</button>
+    <h2 class="section-title">Fase 2 · Fuerza</h2>
+    <p class="section-sub">Semanas 5 a 8. La semana 8 es descarga.</p>
 
-  <div class="eli5"><b>Para entenderlo fácil</b>
-  Ahora cada secuencia tiene 4 pasos: <b>Puente de glúteos</b> (activación) → <b>Hold</b> (sostener, cada vez menos tiempo) → <b>Movimiento explosivo/salto</b> (cada vez con menos repeticiones pero más intenso) → <b>estiramiento</b>. La idea es: cuanto menos aguantás quieto, más tenés que explotar después. Descansá 1 minuto o menos entre ejercicios, y 2 minutos entre series completas.</div>
+    <div class="hoy">
+      <div class="hoy-label">Día 1 y 4 — Piernas de Poder</div>
+      <p class="hoy-nota" style="margin-top:0">Secuencias 6 a 10, en orden. Cada una:<br>
+      <b>Puente de glúteos → Hold → Explosivo → Estiramiento</b>.<br>
+      Descanso: 1 minuto entre ejercicios, 2 minutos entre series.</p>
+      <div class="table-wrap"><table class="mini fit"><thead><tr><th>Semana</th><th>Hold</th><th>Explosivo</th></tr></thead><tbody>
+        <tr><td>5</td><td>30s + 10 reps</td><td>10 reps</td></tr>
+        <tr><td>6</td><td>20s + 10 reps</td><td>8 reps</td></tr>
+        <tr><td>7</td><td>10s + 10 reps</td><td>6 reps</td></tr>
+        <tr><td>8</td><td colspan="2">Descarga</td></tr>
+      </tbody></table></div>
+      <p class="hoy-nota">Cuanto menos aguantás quieto, más tenés que explotar después. Llegás precansado al salto a propósito.</p>
+      <div class="table-wrap"><table class="mini fit"><tbody>
+        <tr><td>6</td><td>Sentadilla sentada + Estocada buttkicker</td></tr>
+        <tr><td>7</td><td>Estocada inversa + Salto tuck</td></tr>
+        <tr><td>8</td><td>Levantamiento muerto burpee + Salto a caja sentada</td></tr>
+        <tr><td>9</td><td>Peso muerto piernas rectas + Buttkicker 1 pierna</td></tr>
+        <tr><td>10</td><td>Elevación de pantorrillas con peso</td></tr>
+      </tbody></table></div>
+    </div>
 
+    <div class="hoy">
+      <div class="hoy-label">Día 2 y 5 — Cuerpo total</div>
+      <p class="hoy-nota" style="margin-top:0">Los mismos 7 ejercicios, pero ahora: <b>hold + 10 repeticiones sin pausa</b>.<br>
+      <b>Semana 5: 30s+10 · Semana 6: 20s+10 · Semana 7: 10s+10 · Semana 8: descarga.</b></p>
+    </div>
+
+    <h2 class="section-title">Cómo se hace cada uno</h2>
   <div class="day-header">Día 1 y 4 — Piernas de Poder (Secuencias 6 a 10, en orden)</div>
 
   <div class="card">
@@ -808,14 +895,41 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <div class="card"><img src="images/ja-f2-tba-5-triceps-10reps.png" alt="Tríceps más 10 reps"><h3>5. Tríceps: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codos apuntando atrás durante todo el ejercicio, tanto en el hold como en las repeticiones.</p></div>
   <div class="card"><img src="images/ja-f2-tba-6-rana-10reps.png" alt="Rana más 10 reps"><h3>6. Plancha de rana: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera baja y controlada en el hold; en las repeticiones, mové la cadera sin perder la posición de rodillas abiertas.</p></div>
   <div class="card"><img src="images/ja-f2-tba-7-lateral-10reps.png" alt="Lateral más 10 reps"><h3>7. Plancha lateral: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10 x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera elevada durante el hold; en las repeticiones, subí y bajá en rango corto sin tocar el piso. Ambos lados.</p></div>
+  </div>
 
-  <!-- FASE 3 -->
-  <div class="phase-header"><span class="phase-pill vuelo">Fase 3 · Vuelo</span><h3 style="margin:0">Semanas 9 a 12 — Piernas Explosivas</h3></div>
-  <p class="section-sub">Última fase: máxima velocidad y explosividad. El "hold" ahora se mide en repeticiones máximas dentro de una ventana de tiempo que se acorta cada semana. Semana 12 es descarga — y ahí termina el programa (día 90).</p>
+  <!-- ---------- FASE 3 ---------- -->
+  <div class="subview" id="sub-jump-f3" hidden>
+    <button class="subback" data-back="jump"><span class="material-symbols-outlined">arrow_back</span> Jump Attack</button>
+    <h2 class="section-title">Fase 3 · Vuelo</h2>
+    <p class="section-sub">Semanas 9 a 12. La semana 12 es descarga y cierra el programa.</p>
 
-  <div class="eli5"><b>Para entenderlo fácil</b>
-  Ya no contás cuánto aguantás quieto: contás <b>cuántas repeticiones hacés en poco tiempo</b>, y ese tiempo se hace cada vez más corto. Es la fase donde el cuerpo va más rápido que nunca. Cuando termine la semana 12, ¡terminaste los 3 meses completos!</div>
+    <div class="hoy">
+      <div class="hoy-label">Día 1 y 4 — Piernas Explosivas</div>
+      <p class="hoy-nota" style="margin-top:0">Secuencias 11 a 15, en orden. Cada una:<br>
+      <b>Hidrante + Puente → Repeticiones máximas en una ventana → Explosivo → Estiramiento</b>.<br>
+      Ya no contás cuánto aguantás: contás cuántas repeticiones hacés en poco tiempo, y ese tiempo se acorta.</p>
+      <div class="table-wrap"><table class="mini fit"><thead><tr><th>Semana</th><th>Ventana</th><th>Explosivo</th></tr></thead><tbody>
+        <tr><td>9</td><td>30 seg</td><td>10 reps</td></tr>
+        <tr><td>10</td><td>20 seg</td><td>8 reps</td></tr>
+        <tr><td>11</td><td>15 seg</td><td>6 reps</td></tr>
+        <tr><td>12</td><td colspan="2">Descarga — fin del programa</td></tr>
+      </tbody></table></div>
+      <div class="table-wrap"><table class="mini fit"><tbody>
+        <tr><td>11</td><td>Levantamiento muerto + Tijeras buttkicker</td></tr>
+        <tr><td>12</td><td>Sentadillas + Salto con rodamiento atrás</td></tr>
+        <tr><td>13</td><td>Búlgara elevada + Bronco kick tuck</td></tr>
+        <tr><td>14</td><td>Peso muerto piernas rectas + Salto de profundidad</td></tr>
+        <tr><td>15</td><td>Elevación de pantorrillas con peso</td></tr>
+      </tbody></table></div>
+    </div>
 
+    <div class="hoy">
+      <div class="hoy-label">Día 2 y 5 — Cuerpo total explosivo</div>
+      <p class="hoy-nota" style="margin-top:0">Nada de holds: <b>repeticiones máximas en 30 segundos</b> por ejercicio, semanas 9, 10 y 11.<br>
+      El objetivo es superar tu propia marca cada semana.</p>
+    </div>
+
+    <h2 class="section-title">Cómo se hace cada uno</h2>
   <div class="day-header">Día 1 y 4 — Piernas Explosivas (Secuencias 11 a 15, en orden)</div>
 
   <div class="card">
@@ -903,8 +1017,10 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <div class="card"><img src="images/ja-f2-tbb-6-rana-alterna.png" alt="Rana alterna"><h3>6. Plancha de rana alterna</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Desde la posición de rana, alterná llevando una rodilla hacia el pecho y después la otra, cadera baja y estable.</p></div>
   <div class="card"><img src="images/ja-f2-tbb-7-plancha-lateral-dinamica.png" alt="Plancha lateral dinámica"><h3>7. Plancha lateral eléctrica</h3><div class="tags"><span class="tag">Máx reps / 30s x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Versión dinámica: subís y bajás la cadera en rango corto y rápido sin tocar el piso, torso alineado todo el tiempo.</p></div>
 
-  <div class="eli5" style="margin-top:30px"><b>¿Y después del día 90?</b>
+    <div class="eli5" style="margin-top:30px"><b>¿Y después del día 90?</b>
   El libro recomienda no volver a entrenar con pesas en la semana de descarga final: jugá tu deporte, movete, disfrutá. Si querés medir tu salto vertical, es el mejor momento — 5 a 7 días después del último entrenamiento de piernas, con las piernas 100% descansadas.</div>
+  </div>
+
 </section>
 
 <!-- ===================== CORRER ===================== -->
@@ -1460,6 +1576,14 @@ document.querySelectorAll('[data-back]').forEach(btn=>{
   });
 });
 
+// ---- Bloques plegables (.porque) ----
+document.querySelectorAll('.porque-toggle').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const box = btn.closest('.porque');
+    if(box) box.classList.toggle('open');
+  });
+});
+
 // ---- Jump Attack calendar ----
 const PHASES = [
   {name:'Fase 1 · Fuego', cls:'fuego', weeks:[1,2,3,4]},
@@ -1599,6 +1723,26 @@ function buildCalendar(){
     const beforeStart = today < monday;
     todayTitle.textContent = beforeStart ? 'Todavía no empezaste' : '¡Programa terminado!';
     todaySub.textContent = beforeStart ? 'Esperá a la fecha de inicio.' : 'Completaste las 12 semanas (90 días) de Jump Attack.';
+  }
+
+  // marcar en el menú la fase en la que estás
+  document.querySelectorAll('#tab-jump .subcard[data-phase]').forEach(c=>{
+    c.classList.remove('current');
+    const badge = c.querySelector('.sc-now');
+    if(badge) badge.remove();
+  });
+  if(foundToday && todayPhaseCls){
+    const card = document.querySelector(`#tab-jump .subcard[data-phase="${todayPhaseCls}"]`);
+    if(card){
+      card.classList.add('current');
+      const meta = card.querySelector('.sc-meta');
+      if(meta){
+        const b = document.createElement('span');
+        b.className = 'sc-now';
+        b.textContent = `Estás acá · semana ${foundToday.week}`;
+        meta.after(b);
+      }
+    }
   }
 }
 
@@ -1977,12 +2121,6 @@ function initReg(){
       if(confirm('¿Vaciar todo el registro de básquet? Esta acción no se puede deshacer.')){
         regData = []; saveReg(); renderReg(); renderRegSummary(); renderRegCompare();
       }
-    });
-  }
-  const porqueToggle = document.getElementById('porqueToggle');
-  if(porqueToggle){
-    porqueToggle.addEventListener('click', () => {
-      document.getElementById('porqueBox').classList.toggle('open');
     });
   }
 }
