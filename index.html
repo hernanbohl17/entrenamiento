@@ -110,6 +110,43 @@ main{max-width:960px; margin:0 auto; padding:24px 16px 80px;}
 .card:hover{border-color:rgba(255,69,0,.4);}
 .card > h3, .card > .tags, .card > .tips-label, .card > .tips, .card > .progress-table{margin-left:20px; margin-right:20px;}
 .card img{width:100%; height:260px; object-fit:contain; object-position:center; border-radius:0; margin-bottom:16px; background:#0f0906; display:block;}
+.exfig svg.exdraw{width:100%; height:260px; background:#0f0906; display:block; margin-bottom:16px;}
+.exfig.has-photo svg.exdraw{display:none;}
+
+/* ---- Menú de subtipos (drill-down) ---- */
+.subview[hidden], .submenu[hidden]{display:none;}
+.subcard{display:flex; align-items:center; gap:14px; width:100%; text-align:left;
+  background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius);
+  padding:16px; margin-bottom:12px; color:var(--text); font-family:inherit; cursor:pointer;
+  transition:border-color .15s, transform .08s;}
+.subcard:hover{border-color:var(--accent);}
+.subcard:active{transform:scale(.99);}
+.subcard .sc-icon{flex:0 0 46px; height:46px; border-radius:10px; background:rgba(255,69,0,.12);
+  display:grid; place-items:center; color:var(--accent); overflow:hidden;}
+.subcard .sc-icon .material-symbols-outlined{font-size:26px;}
+.subcard .sc-body{flex:1 1 auto; min-width:0;}
+.subcard .sc-meta{display:block; font-size:.7rem; color:var(--accent); letter-spacing:.06em;
+  text-transform:uppercase; font-weight:600; margin-bottom:3px;}
+.subcard h3{margin:0 0 4px; font-size:1.02rem; line-height:1.25;}
+.subcard p{margin:0; font-size:.82rem; color:var(--text-dim); line-height:1.4;}
+.subcard .sc-go{flex:0 0 22px; width:22px; overflow:hidden; color:var(--text-faint); font-size:22px;}
+.subback{display:inline-flex; align-items:center; gap:5px; background:none;
+  border:1px solid var(--card-border); color:var(--text-dim); border-radius:var(--radius-btn);
+  padding:7px 13px 7px 9px; font-size:.82rem; font-family:inherit; cursor:pointer; margin-bottom:16px;}
+.subback .material-symbols-outlined{font-size:18px;}
+.subback:hover{border-color:var(--accent); color:var(--text);}
+.hoy{background:var(--card); border:1px solid var(--card-border); border-left:3px solid var(--accent);
+  border-radius:var(--radius); padding:14px 16px 4px; margin-bottom:28px;}
+.hoy-label{font-size:.7rem; color:var(--accent); letter-spacing:.07em; text-transform:uppercase;
+  font-weight:600; margin-bottom:10px;}
+.hoy table.mini{margin-bottom:6px; font-size:.86rem;}
+.hoy table.mini td:last-child{text-align:right; color:var(--text-dim); white-space:nowrap;}
+.hoy table.mini tr:last-child td{border-bottom:none;}
+.hoy-nota{margin:10px 0 14px; font-size:.8rem; color:var(--text-faint); line-height:1.45;}
+/* el primer título de cada pantalla no necesita tanto aire arriba */
+.tab > .section-title:first-child,
+.tab > .submenu > .section-title:first-child,
+.subback + .section-title{margin-top:6px;}
 .img-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:2px; margin-bottom:16px;}
 .img-row figure{margin:0;}
 .img-row img{width:100%; height:130px; object-fit:contain; object-position:center; border-radius:0; background:#0f0906; margin-bottom:4px;}
@@ -206,6 +243,7 @@ main{max-width:960px; margin:0 auto; padding:24px 16px 80px;}
 .week-cell.filled.blocker{background:repeating-linear-gradient(45deg, var(--cell-color), var(--cell-color) 4px, rgba(0,0,0,.35) 4px, rgba(0,0,0,.35) 8px);}
 
 /* ---- Básquet: método repetible ---- */
+.mini tr.examen td{background:rgba(255,69,0,.09);}
 .metodo{margin-bottom:44px;}
 .metodo-header{border-left:3px solid var(--accent); padding-left:14px; margin:8px 0 16px;}
 .metodo-header h3{font-size:1.35rem; font-weight:800; margin-bottom:6px;}
@@ -270,6 +308,8 @@ table.reg-table .reg-pct{font-weight:800; color:var(--accent); white-space:nowra
 
 /* Semana ejemplos + diagnóstico */
 table.mini{width:100%; border-collapse:collapse; font-size:.8rem; margin-bottom:22px; min-width:520px;}
+table.mini.fit{min-width:0;}
+table.mini.fit td:first-child{white-space:normal;}
 table.mini th, table.mini td{padding:8px 7px; border-bottom:1px solid var(--card-border); text-align:left;}
 table.mini th{color:var(--text-faint); font-weight:700; font-size:.63rem; text-transform:uppercase; letter-spacing:.05em;}
 table.mini td:first-child{font-weight:700; color:var(--text); white-space:nowrap;}
@@ -321,7 +361,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 </nav>
 
 <div class="app-content">
-<header>
+<header id="pageHeader">
   <div class="kicker">Programa personal · Fuerza / Salto / Movilidad</div>
   <h1>Protocolo de Entrenamiento</h1>
   <p>Fusión de Tim Grover (potencia explosiva), Ben Patrick / KneesOverToesGuy (salud articular), Jeff Cavaliere / Athlean-X (biomecánica) y Horacio Anselmi (potencia aplicada). Elegí una categoría del menú según lo que te toca hoy.</p>
@@ -357,84 +397,149 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 
 <!-- ===================== BÁSICO ===================== -->
 <section class="tab" id="tab-basico">
-  <h2 class="section-title">Entrenamiento Básico</h2>
-  <p class="section-sub">Rutina mínima para días complicados: mantiene masa muscular y salud articular en 12–15 minutos.</p>
 
-  <div class="eli5"><b>Para entenderlo fácil</b> Si hoy tenés poco tiempo, hacé estos 3 ejercicios y ya cumpliste. No hace falta más.</div>
-  <p class="section-sub" style="margin-top:-10px; font-size:.82rem;">Nota: solo Flexiones usa el método de Reps Efectivas (fallo real + rest-pause). Halo y Dead Bug son trabajo de movilidad/control, no de fuerza — igual que el Face Pull en Gimnasio, nunca se llevan al fallo.</p>
+  <!-- ---------- MENÚ ---------- -->
+  <div class="submenu" data-menu="basico">
+    <h2 class="section-title">Básico</h2>
+    <p class="section-sub">Elegí qué hacés hoy.</p>
 
-  <div class="cards-row">
-    <div class="card">
-      <img src="images/flexiones-brazos.png" alt="Flexiones de brazos">
-      <h3>Flexiones de brazos</h3>
-      <div class="tags"><span class="tag">Ignición + 15 efectivas</span><span class="tag">1-2 min descanso</span><span class="tag">Variación mecánica</span></div>
-      <span class="tips-label">Tips Pro de ejecución</span>
-      <p class="tips">Codos a ~45° del torso, no pegados al cuerpo ni en cruz — es la posición que Athlean-X marca como la más segura para el hombro. Bajá hasta que el pecho casi toque el piso, escápulas libres, core y glúteos apretados como una tabla rígida. <b>Método:</b> serie de ignición hasta el fallo real, descanso de 15 segundos, y rondas de rest-pause hasta acumular 15 repeticiones efectivas — el mismo sistema que usás en Gimnasio. Si te resulta fácil llegar a las 15 en pocas rondas, subí la dificultad con pies elevados antes de sumar peso.</p>
+    <button class="subcard" data-open="basico-minimo">
+      <span class="sc-icon"><span class="material-symbols-outlined">bolt</span></span>
+      <span class="sc-body">
+        <span class="sc-meta">3 ejercicios · 12–15 min</span>
+        <h3>Entrenamiento Básico</h3>
+        <p>Para los días en que no tenés tiempo. Mantenés masa muscular y articulaciones sanas.</p>
+      </span>
+      <span class="sc-go material-symbols-outlined">chevron_right</span>
+    </button>
+
+    <button class="subcard" data-open="basico-rodilla">
+      <span class="sc-icon"><span class="material-symbols-outlined">self_improvement</span></span>
+      <span class="sc-body">
+        <span class="sc-meta">5 ejercicios · 10 min</span>
+        <h3>Salud de rodilla</h3>
+        <p>Para días de bajo impacto, o antes o después del entrenamiento principal.</p>
+      </span>
+      <span class="sc-go material-symbols-outlined">chevron_right</span>
+    </button>
+  </div>
+
+  <!-- ---------- SUBTIPO 1 ---------- -->
+  <div class="subview" id="sub-basico-minimo" hidden>
+    <button class="subback" data-back="basico"><span class="material-symbols-outlined">arrow_back</span> Básico</button>
+
+    <h2 class="section-title">Entrenamiento Básico</h2>
+    <p class="section-sub">12–15 minutos. Si hoy no tenés tiempo, con esto ya cumpliste.</p>
+
+    <div class="hoy">
+      <div class="hoy-label">Lo que hacés hoy</div>
+      <div class="table-wrap">
+        <table class="mini fit">
+          <tbody>
+            <tr><td><b>Flexiones de brazos</b></td><td>ignición + 15 efectivas</td></tr>
+            <tr><td><b>Halo con kettlebell</b></td><td>2 × 8 vueltas por lado</td></tr>
+            <tr><td><b>Dead bug</b></td><td>3 × 8–10 por lado</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hoy-nota">Solo las flexiones van al fallo. El halo y el dead bug son control y movilidad: nunca se llevan al fallo.</p>
     </div>
 
-    <div class="card">
-      <img src="images/halo-kettlebell.png" alt="Halo con kettlebell">
-      <h3>Halo con Kettlebell</h3>
-      <div class="tags"><span class="tag">2 series</span><span class="tag">8 vueltas x lado</span><span class="tag">Movilidad hombro</span></div>
-      <span class="tips-label">Tips Pro de ejecución</span>
-      <p class="tips">Peso liviano, la kettlebell viaja pegada a la cabeza en un círculo controlado. Core firme para que no se te vaya la zona lumbar hacia adelante al pasar la pesa por detrás. Movimiento lento, sin usar impulso: el objetivo es lubricar la articulación, no fatigar el hombro.</p>
-    </div>
+    <h2 class="section-title">Cómo se hace cada uno</h2>
+    <div class="cards-row">
+      <div class="card">
+        <img src="images/flexiones-brazos.png" alt="Flexiones de brazos" onerror="this.remove()">
+        <h3>Flexiones de brazos</h3>
+        <div class="tags"><span class="tag">Ignición + 15 efectivas</span><span class="tag">1-2 min descanso</span></div>
+        <span class="tips-label">Tips Pro de ejecución</span>
+        <p class="tips">Codos a ~45° del torso, no pegados al cuerpo ni en cruz — es la posición que Athlean-X marca como la más segura para el hombro. Bajá hasta que el pecho casi toque el piso, escápulas libres, core y glúteos apretados como una tabla rígida. <b>Método:</b> serie de ignición hasta el fallo real, descanso de 15 segundos, y rondas de rest-pause hasta acumular 15 repeticiones efectivas — el mismo sistema que usás en Gimnasio. Si te resulta fácil llegar a las 15 en pocas rondas, subí la dificultad con pies elevados antes de sumar peso.</p>
+      </div>
 
-    <div class="card">
-      <img src="images/abdominales-dead-bug.png" alt="Dead bug">
-      <h3>Abdominales — Dead Bug</h3>
-      <div class="tags"><span class="tag">3 series</span><span class="tag">8–10 x lado</span><span class="tag">Anti-extensión</span></div>
-      <span class="tips-label">Tips Pro de ejecución</span>
-      <p class="tips">La zona lumbar se mantiene pegada al piso durante todo el movimiento — esa es la clave, no la velocidad del brazo/pierna. Bajá el brazo y la pierna opuesta lento, exhalá al extender, y si la lumbar se despega, reducí el rango.</p>
+      <div class="card">
+        <img src="images/halo-kettlebell.png" alt="Halo con kettlebell" onerror="this.remove()">
+        <h3>Halo con Kettlebell</h3>
+        <div class="tags"><span class="tag">2 series</span><span class="tag">8 vueltas x lado</span><span class="tag">Movilidad hombro</span></div>
+        <span class="tips-label">Tips Pro de ejecución</span>
+        <p class="tips">Peso liviano, la kettlebell viaja pegada a la cabeza en un círculo controlado. Core firme para que no se te vaya la zona lumbar hacia adelante al pasar la pesa por detrás. Movimiento lento, sin usar impulso: el objetivo es lubricar la articulación, no fatigar el hombro.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/abdominales-dead-bug.png" alt="Dead bug" onerror="this.remove()">
+        <h3>Abdominales — Dead Bug</h3>
+        <div class="tags"><span class="tag">3 series</span><span class="tag">8–10 x lado</span><span class="tag">Anti-extensión</span></div>
+        <span class="tips-label">Tips Pro de ejecución</span>
+        <p class="tips">La zona lumbar se mantiene pegada al piso durante todo el movimiento — esa es la clave, no la velocidad del brazo/pierna. Bajá el brazo y la pierna opuesta lento, exhalá al extender, y si la lumbar se despega, reducí el rango.</p>
+      </div>
     </div>
   </div>
 
-  <h2 class="section-title">Rutina de 10 minutos — Salud de rodilla (Ben Patrick, "Knees Over Toes Guy")</h2>
-  <p class="section-sub">5 ejercicios simples que él mismo explica y recomienda como base, sin necesidad de equipo especial. Pensada para días de bajo impacto o para sumar antes/después del entrenamiento principal.</p>
+  <!-- ---------- SUBTIPO 2 ---------- -->
+  <div class="subview" id="sub-basico-rodilla" hidden>
+    <button class="subback" data-back="basico"><span class="material-symbols-outlined">arrow_back</span> Básico</button>
 
-  <div class="eli5"><b>Para entenderlo fácil</b> La idea de Ben Patrick es simple: la mayoría de la gente entrena la pierna "hacia adelante" (sentadillas, caminar) pero nunca la entrena "hacia atrás" o en las posiciones más estiradas. Estos 5 ejercicios trabajan justo esas partes que se descuidan, y por eso previenen dolores de rodilla.</div>
+    <h2 class="section-title">Salud de rodilla</h2>
+    <p class="section-sub">10 minutos. Método de Ben Patrick ("Knees Over Toes Guy").</p>
 
-  <div class="cards-row">
-    <div class="card">
-      <img src="images/kot-reverse-nordic.png" alt="Reverse Nordic - lean back arrodillado">
-      <h3>Reverse Nordic (Lean Back)</h3>
-      <div class="tags"><span class="tag">3 series</span><span class="tag">6–8 reps</span><span class="tag">~2 min</span><span class="tag">Cuádriceps excéntrico</span></div>
-      <span class="tips-label">Tips Pro de ejecución</span>
-      <p class="tips">Arrodillado sobre una superficie blanda, rodillas a lo ancho de la cadera, glúteos y abdomen apretados. Mantené una línea recta entre rodillas, cadera y hombros, e inclinate hacia atrás lo más lento y controlado que puedas sin que la cadera se doble — ahí es donde trabaja el cuádriceps. Volvé a subir con el mismo control. <b>Para empezar:</b> hacelo con menos rango de movimiento, o poné un sillón/banco detrás tuyo como red de seguridad para no tener miedo de caer. No hace falta llegar muy atrás las primeras semanas.</p>
+    <div class="hoy">
+      <div class="hoy-label">Lo que hacés hoy</div>
+      <div class="table-wrap">
+        <table class="mini fit">
+          <tbody>
+            <tr><td><b>Reverse Nordic</b></td><td>3 × 6–8</td></tr>
+            <tr><td><b>ATG Split Squat</b></td><td>2 × 10 por pierna</td></tr>
+            <tr><td><b>Tibialis Raise</b></td><td>2 × 15–20</td></tr>
+            <tr><td><b>Caminata hacia atrás</b></td><td>2 minutos</td></tr>
+            <tr><td><b>Nordic Curl asistido</b></td><td>2 × 5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hoy-nota">La idea de Ben Patrick: entrenás la pierna "hacia adelante" todo el tiempo, pero nunca hacia atrás ni en las posiciones más estiradas. Estos 5 trabajan justo eso.</p>
     </div>
 
-    <div class="card">
-      <img src="images/kot-atg-split-squat.png" alt="ATG Split Squat">
-      <h3>ATG Split Squat (Estocada profunda con talón elevado)</h3>
-      <div class="tags"><span class="tag">2 series</span><span class="tag">10 x pierna</span><span class="tag">~2 min</span><span class="tag">Rodilla + tobillo</span></div>
-      <span class="tips-label">Tips Pro de ejecución</span>
-      <p class="tips">Pie de adelante sobre una cuña o disco chico (talón elevado unos centímetros), pie de atrás relajado detrás tuyo. Bajá dejando que la rodilla de adelante viaje hacia adelante, más allá de la punta del pie ("knees over toes"), hasta donde te resulte cómodo — no hace falta tocar el piso. Subí controlado. <b>Para empezar:</b> sin elevar el talón y con rango parcial, sumando profundidad de a poco semana a semana.</p>
-    </div>
+    <h2 class="section-title">Cómo se hace cada uno</h2>
+    <div class="cards-row">
+      <div class="card">
+        <img src="images/kot-reverse-nordic.png" alt="Reverse Nordic - lean back arrodillado" onerror="this.remove()">
+        <h3>Reverse Nordic (Lean Back)</h3>
+        <div class="tags"><span class="tag">3 series</span><span class="tag">6–8 reps</span><span class="tag">Cuádriceps excéntrico</span></div>
+        <span class="tips-label">Tips Pro de ejecución</span>
+        <p class="tips">Arrodillado sobre una superficie blanda, rodillas a lo ancho de la cadera, glúteos y abdomen apretados. Mantené una línea recta entre rodillas, cadera y hombros, e inclinate hacia atrás lo más lento y controlado que puedas sin que la cadera se doble — ahí es donde trabaja el cuádriceps. Volvé a subir con el mismo control. <b>Para empezar:</b> hacelo con menos rango de movimiento, o poné un sillón/banco detrás tuyo como red de seguridad para no tener miedo de caer. No hace falta llegar muy atrás las primeras semanas.</p>
+      </div>
 
-    <div class="card">
-      <img src="images/kot-tibialis-raise.png" alt="Tibialis raise apoyado en la pared">
-      <h3>Tibialis Raise (elevación de tibiales)</h3>
-      <div class="tags"><span class="tag">2 series</span><span class="tag">15–20 reps</span><span class="tag">~1.5 min</span><span class="tag">Tobillo/espinilla</span></div>
-      <span class="tips-label">Tips Pro de ejecución</span>
-      <p class="tips">Parado, espalda apoyada contra la pared, talones a unos 20-30cm de distancia de la pared. Sin mover la pierna, llevá la punta del pie hacia arriba (hacia la espinilla) tan lejos como puedas, y bajá controlado. Es un ejercicio que casi nadie entrena y que, según Ben Patrick, protege la espinilla y el tobillo en saltos y carrera.</p>
-    </div>
+      <div class="card">
+        <img src="images/kot-atg-split-squat.png" alt="ATG Split Squat" onerror="this.remove()">
+        <h3>ATG Split Squat</h3>
+        <div class="tags"><span class="tag">2 series</span><span class="tag">10 x pierna</span><span class="tag">Rodilla + tobillo</span></div>
+        <span class="tips-label">Tips Pro de ejecución</span>
+        <p class="tips">Pie de adelante sobre una cuña o disco chico (talón elevado unos centímetros), pie de atrás relajado detrás tuyo. Bajá dejando que la rodilla de adelante viaje hacia adelante, más allá de la punta del pie ("knees over toes"), hasta donde te resulte cómodo — no hace falta tocar el piso. Subí controlado. <b>Para empezar:</b> sin elevar el talón y con rango parcial, sumando profundidad de a poco semana a semana.</p>
+      </div>
 
-    <div class="card">
-      <img src="images/kot-caminata-atras.png" alt="Caminata hacia atrás">
-      <h3>Caminata hacia atrás (Backward Walking)</h3>
-      <div class="tags"><span class="tag">2 min</span><span class="tag">Ritmo suave</span><span class="tag">Rodilla</span></div>
-      <span class="tips-label">Tips Pro de ejecución</span>
-      <p class="tips">Caminá hacia atrás en línea recta (afuera, en una cinta, o yendo y viniendo en una habitación libre de obstáculos), pasos cortos y controlados, mirando por encima del hombro cada tanto para orientarte. Es uno de los ejercicios más simples que recomienda Ben Patrick: reduce la fuerza de corte en la rodilla comparado con caminar hacia adelante, ideal para gente con dolor de rodilla activo.</p>
-    </div>
+      <div class="card">
+        <img src="images/kot-tibialis-raise.png" alt="Tibialis raise apoyado en la pared" onerror="this.remove()">
+        <h3>Tibialis Raise</h3>
+        <div class="tags"><span class="tag">2 series</span><span class="tag">15–20 reps</span><span class="tag">Tobillo/espinilla</span></div>
+        <span class="tips-label">Tips Pro de ejecución</span>
+        <p class="tips">Parado, espalda apoyada contra la pared, talones a unos 20-30cm de distancia de la pared. Sin mover la pierna, llevá la punta del pie hacia arriba (hacia la espinilla) tan lejos como puedas, y bajá controlado. Es un ejercicio que casi nadie entrena y que, según Ben Patrick, protege la espinilla y el tobillo en saltos y carrera.</p>
+      </div>
 
-    <div class="card">
-      <img src="images/kot-nordic-curl-asistido.png" alt="Nordic curl asistido">
-      <h3>Nordic Curl asistido ("Poor Man's Nordic")</h3>
-      <div class="tags"><span class="tag">2 series</span><span class="tag">5 reps</span><span class="tag">~1.5 min</span><span class="tag">Isquiotibiales</span></div>
-      <span class="tips-label">Tips Pro de ejecución</span>
-      <p class="tips">Arrodillado, con alguien sosteniéndote los tobillos (o los pies trabados debajo de un mueble pesado/sofá), bajá el torso hacia adelante lo más lento posible controlando con los isquiotibiales, usando las manos para frenar el último tramo y amortiguar contra el piso. Con solo 5 repeticiones alcanza — es un ejercicio muy intenso. <b>Para empezar:</b> apoyate en las manos desde antes en el recorrido, cuanto menos rango, más fácil.</p>
+      <div class="card">
+        <img src="images/kot-caminata-atras.png" alt="Caminata hacia atrás" onerror="this.remove()">
+        <h3>Caminata hacia atrás</h3>
+        <div class="tags"><span class="tag">2 min</span><span class="tag">Ritmo suave</span><span class="tag">Rodilla</span></div>
+        <span class="tips-label">Tips Pro de ejecución</span>
+        <p class="tips">Caminá hacia atrás en línea recta (afuera, en una cinta, o yendo y viniendo en una habitación libre de obstáculos), pasos cortos y controlados, mirando por encima del hombro cada tanto para orientarte. Es uno de los ejercicios más simples que recomienda Ben Patrick: reduce la fuerza de corte en la rodilla comparado con caminar hacia adelante, ideal para gente con dolor de rodilla activo.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/kot-nordic-curl-asistido.png" alt="Nordic curl asistido" onerror="this.remove()">
+        <h3>Nordic Curl asistido</h3>
+        <div class="tags"><span class="tag">2 series</span><span class="tag">5 reps</span><span class="tag">Isquiotibiales</span></div>
+        <span class="tips-label">Tips Pro de ejecución</span>
+        <p class="tips">Arrodillado, con alguien sosteniéndote los tobillos (o los pies trabados debajo de un mueble pesado/sofá), bajá el torso hacia adelante lo más lento posible controlando con los isquiotibiales, usando las manos para frenar el último tramo y amortiguar contra el piso. Con solo 5 repeticiones alcanza — es un ejercicio muy intenso. <b>Para empezar:</b> apoyate en las manos desde antes en el recorrido, cuanto menos rango, más fácil.</p>
+      </div>
     </div>
   </div>
+
 </section>
 
 <!-- ===================== JUMP ATTACK ===================== -->
@@ -837,7 +942,17 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <p class="section-sub">Calentá 2 minutos con band pull-aparts livianos antes de arrancar (su "primer" estándar).</p>
 
   <div class="card">
-    <img src="images/gym-sentadilla.png" alt="Sentadilla">
+    <div class="exfig"><img src="images/gym-sentadilla.png" alt="Sentadilla" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sentadilla con barra, vista de perfil">
+<line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<line x1="170" y1="40" x2="170" y2="230" stroke="#6b4a3e" stroke-width="1" stroke-dasharray="4 5"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M164 226 L200 180"/><path d="M200 180 L142 166"/><path d="M142 166 L162 112"/>
+<path d="M162 112 L146 134 L138 114"/><path d="M150 232 L190 232"/></g>
+<circle cx="172" cy="95" r="13" fill="#F3E9E4"/>
+<line x1="124" y1="110" x2="216" y2="110" stroke="#ff4500" stroke-width="7" stroke-linecap="round"/>
+<rect x="118" y="94" width="9" height="33" rx="2" fill="#ff4500"/><rect x="213" y="94" width="9" height="33" rx="2" fill="#ff4500"/>
+<text x="178" y="56" fill="#6b4a3e" font-size="11" font-family="system-ui">barra sobre el medio del pie</text>
+</svg></div>
     <h3>Sentadilla</h3>
     <div class="tags"><span class="tag">Ignición + 15 efectivas</span><span class="tag">2-3 min descanso</span><span class="tag">Compuesto</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -845,7 +960,19 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-press-banca-mancuernas.png" alt="Press banca con mancuernas">
+    <div class="exfig"><img src="images/gym-press-banca-mancuernas.png" alt="Press banca con mancuernas" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Press de banca con mancuernas, vista de perfil">
+<line x1="30" y1="232" x2="310" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<rect x="96" y="172" width="152" height="9" rx="3" fill="#3a241d" stroke="#6b4a3e" stroke-width="1.5"/>
+<line x1="114" y1="181" x2="114" y2="232" stroke="#6b4a3e" stroke-width="4"/><line x1="234" y1="181" x2="234" y2="232" stroke="#6b4a3e" stroke-width="4"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M240 166 L268 198 L260 230"/><path d="M236 167 L142 166"/>
+<path d="M142 166 L152 124 L142 98"/></g>
+<circle cx="120" cy="162" r="13" fill="#F3E9E4"/>
+<line x1="114" y1="94" x2="172" y2="94" stroke="#ff4500" stroke-width="8" stroke-linecap="round"/>
+<rect x="107" y="80" width="10" height="29" rx="2" fill="#ff4500"/><rect x="169" y="80" width="10" height="29" rx="2" fill="#ff4500"/>
+<text x="196" y="112" fill="#6b4a3e" font-size="11" font-family="system-ui">codos a ~45° del torso,</text>
+<text x="196" y="126" fill="#6b4a3e" font-size="11" font-family="system-ui">nunca en cruz</text>
+</svg></div>
     <h3>Press banca con mancuernas</h3>
     <div class="tags"><span class="tag">Ignición + 20 efectivas</span><span class="tag">2-3 min descanso</span><span class="tag">Compuesto</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -853,7 +980,15 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-dominadas.png" alt="Dominadas">
+    <div class="exfig"><img src="images/gym-dominadas.png" alt="Dominadas" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dominada, vista de frente">
+<line x1="70" y1="44" x2="270" y2="44" stroke="#ff4500" stroke-width="8" stroke-linecap="round"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M170 116 L170 186"/>
+<path d="M170 120 L128 80 L136 48"/><path d="M170 120 L212 80 L204 48"/>
+<path d="M170 186 L148 224"/><path d="M170 186 L192 224"/></g>
+<circle cx="170" cy="98" r="14" fill="#F3E9E4"/>
+<text x="196" y="156" fill="#6b4a3e" font-size="11" font-family="system-ui">palmas al frente</text>
+</svg></div>
     <h3>Dominadas</h3>
     <div class="tags"><span class="tag">Ignición + 15 efectivas</span><span class="tag">2-3 min descanso</span><span class="tag">Compuesto</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -861,7 +996,18 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-zancada.png" alt="Zancada (Lunge)">
+    <div class="exfig"><img src="images/gym-zancada.png" alt="Zancada (Lunge)" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zancada, vista de perfil">
+<line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M158 164 L206 178"/><path d="M206 178 L200 226"/><path d="M186 232 L228 232"/>
+<path d="M158 164 L118 210"/><path d="M118 210 L100 228"/>
+<path d="M158 164 L156 112"/><path d="M156 112 L144 142 L146 170"/></g>
+<circle cx="158" cy="96" r="13" fill="#F3E9E4"/>
+<circle cx="146" cy="174" r="7" fill="#ff4500"/>
+<line x1="112" y1="220" x2="112" y2="230" stroke="#ff4500" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="46" y="70" fill="#6b4a3e" font-size="11" font-family="system-ui">rodilla de adelante a 90°</text>
+<text x="46" y="84" fill="#6b4a3e" font-size="11" font-family="system-ui">la de atrás casi toca el piso</text>
+</svg></div>
     <h3>Zancada (Lunge)</h3>
     <div class="tags"><span class="tag">Ignición + 15 efectivas x pierna</span><span class="tag">1-2 min descanso</span><span class="tag">Unilateral</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -869,7 +1015,17 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-face-pull.png" alt="Face Pull">
+    <div class="exfig"><img src="images/gym-face-pull.png" alt="Face Pull" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Face pull con banda, vista de perfil">
+<line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M206 162 L210 198 L202 230"/><path d="M206 162 L204 112"/>
+<path d="M204 112 L144 98 L186 78"/></g>
+<circle cx="198" cy="94" r="13" fill="#F3E9E4"/>
+<path d="M186 78 L66 94" stroke="#ff4500" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="62" cy="94" r="8" fill="#ff4500"/>
+<text x="46" y="176" fill="#6b4a3e" font-size="11" font-family="system-ui">el codo va bien atrás y alto,</text>
+<text x="46" y="190" fill="#6b4a3e" font-size="11" font-family="system-ui">la mano termina a la altura de la cara</text>
+</svg></div>
     <h3>Face Pull</h3>
     <div class="tags"><span class="tag">2-3 series x 15-20</span><span class="tag">≤90 seg descanso</span><span class="tag">Salud de hombro</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -877,7 +1033,20 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-rotacion-externa-banda.png" alt="Rotación externa con banda">
+    <div class="exfig"><img src="images/gym-rotacion-externa-banda.png" alt="Rotación externa con banda" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotación externa de hombro con banda, vista de perfil">
+<line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M134 164 L138 198 L130 230"/><path d="M134 164 L130 112"/>
+<path d="M130 112 L154 118"/><path d="M154 118 L158 158"/><path d="M158 158 L214 146"/></g>
+<circle cx="136" cy="96" r="13" fill="#F3E9E4"/>
+<rect x="140" y="148" width="15" height="20" rx="4" fill="#ff4500"/>
+<path d="M214 146 L286 152" stroke="#ff4500" stroke-width="5" stroke-linecap="round"/>
+<circle cx="290" cy="152" r="8" fill="#ff4500"/>
+<path d="M202 186 q22 -12 26 -30" fill="none" stroke="#ff4500" stroke-width="2.5" stroke-dasharray="4 4"/>
+<path d="M222 160 L229 150 L232 161" fill="none" stroke="#ff4500" stroke-width="2.5"/>
+<text x="42" y="70" fill="#6b4a3e" font-size="11" font-family="system-ui">el codo no se despega del costado;</text>
+<text x="42" y="84" fill="#6b4a3e" font-size="11" font-family="system-ui">solo gira el antebrazo hacia afuera</text>
+</svg></div>
     <h3>Rotación externa con banda</h3>
     <div class="tags"><span class="tag">2-3 series x 15-20</span><span class="tag">≤90 seg descanso</span><span class="tag">Salud de hombro</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -885,7 +1054,17 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-curl-biceps-barra.png" alt="Curl de bíceps con barra">
+    <div class="exfig"><img src="images/gym-curl-biceps-barra.png" alt="Curl de bíceps con barra" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curl de bíceps con barra, vista de frente">
+<line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M170 162 L156 230"/><path d="M170 162 L186 230"/><path d="M170 162 L170 112"/>
+<path d="M144 114 L136 156 L152 130"/><path d="M196 114 L204 156 L188 130"/>
+<path d="M144 114 L196 114"/></g>
+<circle cx="170" cy="92" r="13" fill="#F3E9E4"/>
+<line x1="124" y1="128" x2="216" y2="128" stroke="#ff4500" stroke-width="7" stroke-linecap="round"/>
+<rect x="118" y="112" width="9" height="33" rx="2" fill="#ff4500"/><rect x="213" y="112" width="9" height="33" rx="2" fill="#ff4500"/>
+<text x="228" y="166" fill="#6b4a3e" font-size="11" font-family="system-ui">codos quietos</text>
+</svg></div>
     <h3>Curl de bíceps con barra</h3>
     <div class="tags"><span class="tag">Tempo 1s subida / 3s bajada</span><span class="tag">Ignición + 20 efectivas</span><span class="tag">60-90 seg descanso</span><span class="tag">Brazo</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -893,7 +1072,18 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-chin-up-curl.png" alt="Curl en dominada (Chin-Up Curl)">
+    <div class="exfig"><img src="images/gym-chin-up-curl.png" alt="Curl en dominada (Chin-Up Curl)" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curl en dominada, vista de frente">
+<line x1="70" y1="48" x2="270" y2="48" stroke="#ff4500" stroke-width="8" stroke-linecap="round"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M170 112 L170 184"/>
+<path d="M170 116 L140 98 L148 52"/><path d="M170 116 L200 98 L192 52"/>
+<path d="M170 184 L148 218"/><path d="M170 184 L192 218"/></g>
+<circle cx="170" cy="76" r="14" fill="#F3E9E4"/>
+<path d="M232 72 L232 108" stroke="#ff4500" stroke-width="2.5" stroke-dasharray="4 4"/>
+<path d="M227 78 L232 68 L237 78" fill="none" stroke="#ff4500" stroke-width="2.5"/>
+<text x="206" y="130" fill="#6b4a3e" font-size="11" font-family="system-ui">palmas hacia vos,</text>
+<text x="206" y="144" fill="#6b4a3e" font-size="11" font-family="system-ui">pecho a la barra</text>
+</svg></div>
     <h3>Variante opcional — Curl en dominada (Chin-Up Curl)</h3>
     <div class="tags"><span class="tag">Opcional</span><span class="tag">Rotar cada 4-6 semanas</span><span class="tag">Brazo + espalda</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -911,7 +1101,17 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <p class="section-sub">Mismo calentamiento: 2 minutos de band pull-aparts livianos.</p>
 
   <div class="card">
-    <img src="images/gym-peso-muerto.png" alt="Peso muerto">
+    <div class="exfig"><img src="images/gym-peso-muerto.png" alt="Peso muerto" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peso muerto, vista de perfil">
+<line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M160 226 L180 188"/><path d="M180 188 L128 162"/><path d="M128 162 L174 122"/>
+<path d="M174 122 L192 180"/><path d="M144 232 L182 232"/></g>
+<circle cx="186" cy="112" r="13" fill="#F3E9E4"/>
+<circle cx="200" cy="186" r="21" fill="none" stroke="#ff4500" stroke-width="6"/>
+<line x1="170" y1="186" x2="230" y2="186" stroke="#ff4500" stroke-width="5" stroke-linecap="round"/>
+<text x="42" y="70" fill="#6b4a3e" font-size="11" font-family="system-ui">espalda recta, cadera bien atrás</text>
+<text x="42" y="84" fill="#6b4a3e" font-size="11" font-family="system-ui">la barra roza la pierna al subir</text>
+</svg></div>
     <h3>Peso muerto (o rumano)</h3>
     <div class="tags"><span class="tag">Ignición + 15 efectivas</span><span class="tag">2-3 min descanso</span><span class="tag">Compuesto</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -919,7 +1119,20 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-press-militar-mancuerna.png" alt="Press militar con mancuerna">
+    <div class="exfig"><img src="images/gym-press-militar-mancuerna.png" alt="Press militar con mancuerna" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Press militar con mancuernas, vista de frente">
+<line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M170 168 L156 230"/><path d="M170 168 L186 230"/><path d="M170 168 L170 118"/>
+<path d="M144 120 L196 120"/>
+<path d="M144 120 L128 92 L136 64"/><path d="M196 120 L212 92 L204 64"/></g>
+<circle cx="170" cy="98" r="13" fill="#F3E9E4"/>
+<line x1="112" y1="60" x2="160" y2="60" stroke="#ff4500" stroke-width="7" stroke-linecap="round"/>
+<rect x="106" y="48" width="9" height="25" rx="2" fill="#ff4500"/><rect x="157" y="48" width="9" height="25" rx="2" fill="#ff4500"/>
+<line x1="180" y1="60" x2="228" y2="60" stroke="#ff4500" stroke-width="7" stroke-linecap="round"/>
+<rect x="174" y="48" width="9" height="25" rx="2" fill="#ff4500"/><rect x="225" y="48" width="9" height="25" rx="2" fill="#ff4500"/>
+<text x="232" y="150" fill="#6b4a3e" font-size="11" font-family="system-ui">costillas abajo,</text>
+<text x="232" y="164" fill="#6b4a3e" font-size="11" font-family="system-ui">sin arquear</text>
+</svg></div>
     <h3>Press militar con mancuerna (a una mano)</h3>
     <div class="tags"><span class="tag">Ignición + 20 efectivas x lado</span><span class="tag">2-3 min descanso</span><span class="tag">Compuesto</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -927,7 +1140,19 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-remo-barra.png" alt="Remo con barra">
+    <div class="exfig"><img src="images/gym-remo-barra.png" alt="Remo con barra" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Remo con barra, vista de perfil">
+<line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M166 226 L190 192"/><path d="M190 192 L136 158"/><path d="M136 158 L224 134"/>
+<path d="M224 134 L216 182 L188 178"/><path d="M150 232 L190 232"/></g>
+<circle cx="240" cy="128" r="13" fill="#F3E9E4"/>
+<circle cx="172" cy="184" r="20" fill="none" stroke="#ff4500" stroke-width="6"/>
+<line x1="144" y1="184" x2="202" y2="184" stroke="#ff4500" stroke-width="5" stroke-linecap="round"/>
+<path d="M172 222 L172 210" stroke="#ff4500" stroke-width="2.5" stroke-dasharray="4 4"/>
+<path d="M167 216 L172 206 L177 216" fill="none" stroke="#ff4500" stroke-width="2.5"/>
+<text x="42" y="70" fill="#6b4a3e" font-size="11" font-family="system-ui">torso casi paralelo al piso,</text>
+<text x="42" y="84" fill="#6b4a3e" font-size="11" font-family="system-ui">la barra va al ombligo</text>
+</svg></div>
     <h3>Remo con barra</h3>
     <div class="tags"><span class="tag">Ignición + 20 efectivas</span><span class="tag">2-3 min descanso</span><span class="tag">Compuesto</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -935,7 +1160,16 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-flexiones.png" alt="Flexiones (variación desafiante)">
+    <div class="exfig"><img src="images/gym-flexiones.png" alt="Flexiones (variación desafiante)" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flexión de brazos, vista de perfil">
+<line x1="30" y1="232" x2="310" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<line x1="132" y1="160" x2="302" y2="222" stroke="#6b4a3e" stroke-width="1.5" stroke-dasharray="5 5"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M140 168 L216 186 L280 206 L298 228"/>
+<path d="M140 168 L110 198 L126 230"/></g>
+<circle cx="122" cy="156" r="13" fill="#F3E9E4"/>
+<text x="46" y="70" fill="#6b4a3e" font-size="11" font-family="system-ui">hombros, cadera y talones</text>
+<text x="46" y="84" fill="#6b4a3e" font-size="11" font-family="system-ui">en una sola línea</text>
+</svg></div>
     <h3>Flexiones (variación desafiante)</h3>
     <div class="tags"><span class="tag">Ignición + 15 efectivas</span><span class="tag">1-2 min descanso</span><span class="tag">Accesorio pecho</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -943,7 +1177,17 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-face-pull.png" alt="Face Pull">
+    <div class="exfig"><img src="images/gym-face-pull.png" alt="Face Pull" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Face pull con banda, vista de perfil">
+<line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M206 162 L210 198 L202 230"/><path d="M206 162 L204 112"/>
+<path d="M204 112 L144 98 L186 78"/></g>
+<circle cx="198" cy="94" r="13" fill="#F3E9E4"/>
+<path d="M186 78 L66 94" stroke="#ff4500" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="62" cy="94" r="8" fill="#ff4500"/>
+<text x="46" y="176" fill="#6b4a3e" font-size="11" font-family="system-ui">el codo va bien atrás y alto,</text>
+<text x="46" y="190" fill="#6b4a3e" font-size="11" font-family="system-ui">la mano termina a la altura de la cara</text>
+</svg></div>
     <h3>Face Pull</h3>
     <div class="tags"><span class="tag">2-3 series x 15-20</span><span class="tag">≤90 seg descanso</span><span class="tag">Salud de hombro</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -951,7 +1195,20 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-rotacion-externa-banda.png" alt="Rotación externa con banda">
+    <div class="exfig"><img src="images/gym-rotacion-externa-banda.png" alt="Rotación externa con banda" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotación externa de hombro con banda, vista de perfil">
+<line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M134 164 L138 198 L130 230"/><path d="M134 164 L130 112"/>
+<path d="M130 112 L154 118"/><path d="M154 118 L158 158"/><path d="M158 158 L214 146"/></g>
+<circle cx="136" cy="96" r="13" fill="#F3E9E4"/>
+<rect x="140" y="148" width="15" height="20" rx="4" fill="#ff4500"/>
+<path d="M214 146 L286 152" stroke="#ff4500" stroke-width="5" stroke-linecap="round"/>
+<circle cx="290" cy="152" r="8" fill="#ff4500"/>
+<path d="M202 186 q22 -12 26 -30" fill="none" stroke="#ff4500" stroke-width="2.5" stroke-dasharray="4 4"/>
+<path d="M222 160 L229 150 L232 161" fill="none" stroke="#ff4500" stroke-width="2.5"/>
+<text x="42" y="70" fill="#6b4a3e" font-size="11" font-family="system-ui">el codo no se despega del costado;</text>
+<text x="42" y="84" fill="#6b4a3e" font-size="11" font-family="system-ui">solo gira el antebrazo hacia afuera</text>
+</svg></div>
     <h3>Rotación externa con banda</h3>
     <div class="tags"><span class="tag">2-3 series x 15-20</span><span class="tag">≤90 seg descanso</span><span class="tag">Salud de hombro</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -959,7 +1216,20 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   </div>
 
   <div class="card">
-    <img src="images/gym-extension-triceps-acostado.png" alt="Extensión de tríceps acostado">
+    <div class="exfig"><img src="images/gym-extension-triceps-acostado.png" alt="Extensión de tríceps acostado" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Extensión de tríceps acostado, vista de perfil">
+<line x1="30" y1="232" x2="310" y2="232" stroke="#6b4a3e" stroke-width="2"/>
+<rect x="104" y="174" width="150" height="9" rx="3" fill="#3a241d" stroke="#6b4a3e" stroke-width="1.5"/>
+<line x1="120" y1="183" x2="120" y2="232" stroke="#6b4a3e" stroke-width="4"/><line x1="240" y1="183" x2="240" y2="232" stroke="#6b4a3e" stroke-width="4"/>
+<g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M246 168 L274 198 L266 230"/><path d="M242 169 L146 168"/>
+<path d="M146 168 L142 120 L108 104"/></g>
+<circle cx="124" cy="164" r="13" fill="#F3E9E4"/>
+<line x1="86" y1="100" x2="128" y2="100" stroke="#ff4500" stroke-width="7" stroke-linecap="round"/>
+<rect x="80" y="88" width="9" height="25" rx="2" fill="#ff4500"/><rect x="125" y="88" width="9" height="25" rx="2" fill="#ff4500"/>
+<path d="M160 104 q22 -14 44 2" fill="none" stroke="#ff4500" stroke-width="2.5" stroke-dasharray="4 4"/>
+<text x="166" y="140" fill="#6b4a3e" font-size="11" font-family="system-ui">codos quietos,</text>
+<text x="166" y="154" fill="#6b4a3e" font-size="11" font-family="system-ui">solo se mueve el antebrazo</text>
+</svg></div>
     <h3>Extensión de tríceps acostado</h3>
     <div class="tags"><span class="tag">Ignición + 20 efectivas</span><span class="tag">1-2 min descanso</span><span class="tag">Brazo</span></div>
     <span class="tips-label">Tips Pro de ejecución</span>
@@ -1028,7 +1298,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <div class="reg-compare">
       <h4>Comparativa de 5 semanas</h4>
       <div class="reg-table-wrap">
-        <table class="mini" style="min-width:460px">
+        <table class="mini fit" style="min-width:460px">
           <thead><tr><th>Semana</th><th>Sesiones</th><th>% triple</th><th>% media dist.</th><th>Triples tirados</th></tr></thead>
           <tbody id="regCompareBody"></tbody>
         </table>
@@ -1037,71 +1307,40 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     </div>
   </div>
 
-  <!-- [B] RUTINA DE 60 MINUTOS -->
+  <!-- [B] LA RUTINA -->
   <div class="metodo" id="metodo-triple">
     <div class="metodo-header">
-      <h3>Rutina de 60 minutos</h3>
-      <p>Para entrenar solo, en la plaza, con una sola pelota y sin nadie que te pase el rebote.</p>
-    </div>
-    <div class="tags">
-      <span class="tag">60 min</span><span class="tag">2 veces por semana</span><span class="tag">1 pelota</span><span class="tag">Sin acompañante</span>
+      <h3>La rutina</h3>
+      <p>Fija: 60 minutos, 2 veces por semana. Si un día tenés menos tiempo, recortá vos. Lo único que no se toca es el examen.</p>
     </div>
 
-    <div class="eli5"><b>Para entenderlo fácil</b> Son 5 bloques, uno detrás del otro. Cada bloque tiene un número que cumplir y ahí termina.<br><br>
-    Uno de los bloques (el <b>Bloque 3</b>) es siempre exactamente igual: 30 triples, siempre desde los mismos 5 lugares. Ese es tu examen. Es el único número que te dice si estás mejorando de verdad.<br><br>
-    Los otros 4 bloques no se miden para comparar. Están para entrar en calor, para arreglar la bandeja de mano izquierda y para terminar cansado.</div>
-
-    <!-- ===== BLOQUE 1 ===== -->
-    <div class="bloque">
-      <div class="bloque-head"><h4>Bloque 1 — Entrar en calor tirando (8 min)</h4></div>
-      <div class="bloque-part"><div class="bp-label">Qué hacés</div><ol>
-        <li><b>20 bandejas</b> pegado al aro, alternando mano derecha e izquierda.</li>
-        <li><b>20 tiros a 2 metros</b> del aro, con <b>una sola mano</b>, sin saltar.</li>
-      </ol></div>
-      <div class="bloque-part"><div class="bp-label">No cuentes nada</div><p>Este bloque no se anota. Es calentamiento.</p></div>
-      <div class="bloque-part"><div class="bp-label">Para qué sirve</div><p>Para que el primer tiro lejano del día no sea el primer tiro del día. Si arrancás tirando de lejos en frío, tirás con el hombro.</p></div>
+    <div class="table-wrap">
+      <table class="mini fit">
+        <thead><tr><th>Min</th><th>Bloque</th><th>Qué hacés</th></tr></thead>
+        <tbody>
+          <tr><td>8</td><td>Calentar</td><td><b>20 bandejas</b> alternando mano, y <b>20 tiros</b> a 2 m con una sola mano</td></tr>
+          <tr><td>12</td><td>Bandejas</td><td>Las 4 combinaciones de pierna y mano: <b>5 metidas de cada una</b></td></tr>
+          <tr class="examen"><td>15</td><td><b>Examen</b></td><td>3 triples en cada uno de los 5 lugares, 2 vueltas: <b>30 triples</b></td></tr>
+          <tr><td>10</td><td>Media distancia</td><td><b>20 tiros</b> en movimiento, tras bote, desde donde salga</td></tr>
+          <tr><td>10</td><td>Cierre</td><td><b>10 libres</b>, y después <b>3 triples seguidos</b> de frente: si fallás, a cero</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <!-- ===== BLOQUE 2 ===== -->
-    <div class="bloque">
-      <div class="bloque-head"><h4>Bloque 2 — Bandejas: las 4 combinaciones (12 min)</h4></div>
-      <div class="bloque-part"><div class="bp-label">Qué hacés</div><p>Metés <b>5 de cada una</b>, en este orden:</p>
-        <table class="progress-table">
-          <tr><th></th><th>Salto con</th><th>Tiro con</th></tr>
-          <tr><td>1</td><td>pierna izquierda</td><td>mano derecha</td></tr>
-          <tr><td>2</td><td>pierna izquierda</td><td>mano izquierda</td></tr>
-          <tr><td>3</td><td>pierna derecha</td><td>mano derecha</td></tr>
-          <tr><td>4</td><td>pierna derecha</td><td>mano izquierda</td></tr>
-        </table>
-      </div>
-      <div class="bloque-part"><div class="bp-label">Anotá</div><p><b>Cuántos intentos</b> te llevó meter las 5 bandejas con la <b>mano izquierda</b> (la combinación 2 y la 4 juntas).</p></div>
-      <div class="bloque-part"><div class="bp-label">Para qué sirve</div><p>Para poder definir sin tener que acomodarte con un paso extra. Como tu pierna dominante es la izquierda y tu mano la derecha, la <b>1 te va a salir sola</b> y la <b>4 va a ser la más incómoda</b>: esa es justo la que más necesitás.</p></div>
-      <div class="bloque-part"><div class="bp-label">Error común</div><p>Hacer solo las que te salen bien. Las 5 de cada combinación no se negocian.</p></div>
+    <h2 class="section-title">Las 4 combinaciones</h2>
+    <div class="table-wrap">
+      <table class="mini fit">
+        <thead><tr><th>Salto con</th><th>Tiro con</th></tr></thead>
+        <tbody>
+          <tr><td>Pierna izquierda</td><td>Mano derecha</td></tr>
+          <tr><td>Pierna izquierda</td><td>Mano izquierda</td></tr>
+          <tr><td>Pierna derecha</td><td>Mano derecha</td></tr>
+          <tr class="examen"><td>Pierna derecha</td><td>Mano izquierda <span style="color:var(--text-faint)">— la más incómoda</span></td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <!-- ===== BLOQUE 3 — EL EXAMEN ===== -->
-    <div class="bloque medido">
-      <div class="bloque-head"><h4>Bloque 3 — El examen: 30 triples (15 min)</h4><span class="badge-medido">Bloque medido</span></div>
-      <div class="bloque-part"><div class="bp-label">Esto no cambia nunca</div><p>Ni la distancia, ni los lugares, ni la cantidad de tiros. Es tu medida.</p></div>
-      <div class="bloque-part"><div class="bp-label">Qué hacés</div><ol>
-        <li><b>3 tiros</b> en cada uno de los 5 lugares del dibujo de abajo, y te movés al siguiente.</li>
-        <li>Eso es <b>una vuelta = 15 tiros</b>.</li>
-        <li>Hacés <b>2 vueltas</b>. Total: <b>30 triples</b>.</li>
-        <li>Tiro, voy a buscar la pelota, vuelvo al lugar, tiro. Sin apuro.</li>
-      </ol></div>
-      <div class="bloque-part"><div class="bp-label">Anotá</div><p><b>Cuántos entraron de los 30.</b></p></div>
-      <div class="bloque-part"><div class="bp-label">Para qué sirve</div><p>Como es siempre idéntico, el número de hoy se puede comparar con el de dentro de dos meses. Sin esto no sabés si mejorás o si tuviste un buen día.</p></div>
-      <div class="bloque-part"><div class="bp-label">Por qué 3 tiros y no 15</div><p>Porque es lo que dio mejor resultado en el estudio de Landin y Hebert: 3 intentos por lugar y te movés transfiere mejor al partido que tirar 15 seguidos desde el mismo lado.</p></div>
-      <div class="bloque-part"><div class="bp-label">Tabla de referencia</div>
-        <table class="progress-table"><tr><th>Entraron</th><th>%</th><th>Qué significa</th></tr>
-        <tr><td>9 / 30</td><td>30%</td><td>Punto de partida normal</td></tr>
-        <tr><td>12 / 30</td><td>40%</td><td>Sano</td></tr>
-        <tr><td>15 / 30</td><td>50%</td><td>Tirador confiable</td></tr></table>
-      </div>
-    </div>
-
-    <!-- LOS 5 LUGARES -->
-    <h2 class="section-title">Los 5 lugares del examen</h2>
+    <h2 class="section-title">Los 5 lugares</h2>
     <div class="cancha">
       <svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Media cancha con los cinco puestos de tiro de tres">
         <rect x="140" y="40" width="400" height="280" rx="4" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1"/>
@@ -1124,83 +1363,46 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
         <text x="552" y="94"  text-anchor="start"  font-size="12" fill="currentColor" opacity=".7">esquina der</text>
       </svg>
     </div>
-    <div class="cancha-nota"><b>Si la plaza no tiene línea de tres de verdad:</b> marcala vos con cinta o tiza. Son <b>6,75 m</b> en los lugares 2, 3 y 4, y <b>6,60 m</b> en las esquinas, medidos desde el punto del piso que queda justo debajo del centro del aro.<br><br>
-    Lo importante no es que el aro sea reglamentario: <b>es que sea siempre el mismo aro y siempre la misma marca</b>. Así tus números de hoy se comparan con los de dentro de dos meses. Si cambiás la distancia, el registro no sirve para nada.</div>
+    <div class="cancha-nota">Marcá con cinta: <b>6,75 m</b> en los lugares 2, 3 y 4, y <b>6,60 m</b> en las esquinas, desde el punto del piso justo debajo del centro del aro. Siempre el mismo aro y la misma marca — si cambia la distancia, el registro no sirve.</div>
 
-    <!-- ===== BLOQUE 4 ===== -->
-    <div class="bloque">
-      <div class="bloque-head"><h4>Bloque 4 — Media distancia en movimiento (10 min)</h4></div>
-      <div class="bloque-part"><div class="bp-label">Qué hacés</div><p><b>20 tiros</b> de media distancia como ya los hacés: en movimiento, tras bote, desde distintos lugares, buscando incomodidad.</p></div>
-      <div class="bloque-part"><div class="bp-label">Anotá</div><p><b>Cuántos entraron de los 20.</b></p></div>
-      <div class="bloque-part"><div class="bp-label">Para qué sirve</div><p>Es tu punto fuerte y se mantiene con poco. Por eso son solo 10 minutos: no le robes tiempo al Bloque 3.</p></div>
-    </div>
-
-    <!-- ===== BLOQUE 5 ===== -->
-    <div class="bloque">
-      <div class="bloque-head"><h4>Bloque 5 — Cierre cansado (10 min)</h4></div>
-      <div class="bloque-part"><div class="bp-label">Qué hacés</div><ol>
-        <li><b>10 tiros libres.</b> Anotá cuántos entraron.</li>
-        <li><b>El peaje:</b> <b>3 triples seguidos</b> desde el frente (lugar 3). Si fallás uno, volvés a cero. No te vas hasta meter los 3.</li>
-      </ol></div>
-      <div class="bloque-part"><div class="bp-label">Para qué sirve</div><p>Tirar bien cansado es lo que después aparece en el partido. Eso se construye acá, no en el examen.</p></div>
-      <div class="bloque-part"><div class="bp-label">Error común</div><p>Negociar con vos mismo cuando te trabás en el peaje. No bajes la exigencia: bajá el ritmo, respirá y volvé a tirar igual que siempre.</p></div>
-    </div>
-
-    <!-- ===== LO QUE ANOTÁS ===== -->
-    <h2 class="section-title">Lo que anotás cada día</h2>
-    <div class="eli5"><b>Para entenderlo fácil</b> Son 4 números y una palabra. Nada más. Van en el registro de arriba.</div>
+    <h2 class="section-title">Lo que anotás</h2>
     <div class="table-wrap">
-      <table class="mini">
-        <thead><tr><th>Qué</th><th>Número</th></tr></thead>
+      <table class="mini fit">
         <tbody>
           <tr><td>Bandejas mano izquierda</td><td>intentos hasta meter 5</td></tr>
-          <tr><td><b>Triples (el examen)</b></td><td><b>cuántos de 30</b></td></tr>
-          <tr><td>Media distancia</td><td>cuántos de 20</td></tr>
-          <tr><td>Tiros libres</td><td>cuántos de 10</td></tr>
-          <tr><td>Hacia dónde fallé más</td><td>corto / largo / izquierda / derecha</td></tr>
+          <tr class="examen"><td><b>Triples — el examen</b></td><td><b>de 30</b></td></tr>
+          <tr><td>Media distancia</td><td>de 20</td></tr>
+          <tr><td>Tiros libres</td><td>de 10</td></tr>
+          <tr><td>Fallé más hacia</td><td>corto · largo · izquierda · derecha</td></tr>
         </tbody>
       </table>
     </div>
 
-    <!-- ===== LAS 2 REGLAS ===== -->
-    <h2 class="section-title">Las 2 reglas</h2>
+    <h2 class="section-title">Reglas</h2>
     <div class="mandamientos">
-      <div class="mandamiento"><div class="m-num">Regla 1</div><h4>Una sola corrección por sesión.</h4><p>Elegís <b>una</b> cosa para arreglar y es la única en la que pensás ese día. No agregás una segunda hasta que la primera te sale incluso cansado. Si pensás en tres cosas a la vez, no arreglás ninguna.</p></div>
-      <div class="mandamiento"><div class="m-num">Regla 2</div><h4>Mirá el aro, no tu brazo.</h4><p>Cuando tirás, la cabeza va al aro. En los experimentos, pensar en el aro dio más precisión que pensar en la muñeca o en el codo.</p></div>
+      <div class="mandamiento"><div class="m-num">Regla 1</div><h4>Una corrección por sesión.</h4><p>Elegís una sola cosa. No sumás otra hasta que esa te sale cansado.</p></div>
+      <div class="mandamiento"><div class="m-num">Regla 2</div><h4>Mirá el aro, no tu brazo.</h4><p>Pensar en el aro da más precisión que pensar en la muñeca.</p></div>
     </div>
 
-    <!-- ===== PRIMERA SESIÓN ===== -->
-    <h2 class="section-title">Tu primera sesión es la medición</h2>
-    <div class="bloque">
-      <div class="bloque-part"><div class="bp-label">Qué hacés el primer día</div><p>La rutina completa igual, pero sabiendo que esos primeros números son tu <b>punto de partida</b>. No los compares con nada: son la línea desde la cual vas a medir todo lo que viene.</p></div>
-      <div class="bloque-part"><div class="bp-label">Cuándo esperar un cambio</div><p>Entre <b>6 y 8 semanas</b>. Con una sola pelota y sin nadie que te pase el rebote, 60 triples por semana es poco volumen para cambiar un tiro — la mitad del tiempo se te va en ir a buscar la pelota. Es lo que hay, y funciona, pero tarda.</p></div>
-      <div class="bloque-part"><div class="bp-label">El video es opcional</div><p>Grabate solo cuando quieras revisar algo puntual. No hace falta todos los días.</p></div>
-    </div>
-
-    <!-- ===== DIAGNÓSTICO ===== -->
-    <h2 class="section-title">Diagnóstico de errores</h2>
-    <div class="eli5"><b>Para entenderlo fácil</b> Mirá <b>dónde</b> te queda la pelota cuando errás, no cuántas errás. El lugar del error te dice qué arreglar.</div>
+    <h2 class="section-title">Según hacia dónde falles</h2>
     <div class="table-wrap">
-      <table class="diag">
-        <thead><tr><th>Dónde falla</th><th>Qué significa</th><th>Qué corregir</th></tr></thead>
+      <table class="mini fit">
         <tbody>
-          <tr><td>Corto o largo (pega adelante o atrás del aro)</td><td>Problema de piernas y de ritmo. Es el error más común en el triple.</td><td>Bajá más antes de subir, y que la velocidad de subida sea siempre la misma. La fuerza sale de las piernas, no del hombro.</td></tr>
-          <tr><td>Izquierda o derecha</td><td>Problema de alineación.</td><td>Mirá dónde aterrizás: si caés corrido para un lado, ahí está el problema. Mano guía quieta, sin empujar.</td></tr>
-          <tr><td>De todo un poco</td><td>No estás tirando el mismo tiro dos veces.</td><td>Esa semana sumale 5 minutos al Bloque 1 tirando cerca del aro con una mano, hasta que el tiro se ordene.</td></tr>
+          <tr><td><b>Corto o largo</b></td><td>Piernas y ritmo. Bajá más antes de subir, misma velocidad siempre.</td></tr>
+          <tr><td><b>Izquierda o derecha</b></td><td>Alineación. Mirá para qué lado caés. Mano guía quieta.</td></tr>
+          <tr><td><b>De todo un poco</b></td><td>No repetís el mismo tiro. Esa semana sumá 5 min tirando cerca con una mano.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <!-- ===== POR QUÉ FUNCIONA ===== -->
     <div class="porque" id="porqueBox">
-      <button class="porque-toggle" id="porqueToggle">Por qué funciona <span class="material-symbols-outlined chev">expand_more</span></button>
+      <button class="porque-toggle" id="porqueToggle">De dónde sale esto <span class="material-symbols-outlined chev">expand_more</span></button>
       <div class="porque-body"><div class="porque-inner">
-        <p><b>Por qué el examen tiene 3 tiros por lugar y no 15.</b> La investigación de aprendizaje motor es clara: practicar en bloque (mismo lugar, muchas veces seguidas) da mejores números <i>durante</i> la sesión, pero la práctica variada transfiere mejor al partido. Landin y Hebert compararon tres esquemas con seis posiciones de tiro y el grupo de interferencia media — tres intentos por posición antes de moverse — le ganó en retención tanto al bloque puro como al esquema al azar. Tres tiros y te movés: ese es el punto exacto.</p>
-        <p><b>Por qué las 4 combinaciones de bandeja.</b> En el partido no elegís con qué pierna llegás ni con qué mano terminás. Kyrie Irving explica que su trabajo de definición es Mikan cerca del aro pero cambiando todo el tiempo: distintos ángulos, tablero alto y bajo, saltando de una pierna u otra y terminando con una mano u otra. El Bloque 2 es eso, ordenado en 4 combinaciones para que ninguna quede sin entrenar.</p>
-        <p><b>Por qué siempre hay un número que cumplir.</b> Brandon Payne, el preparador de Stephen Curry, lo resume así: cada ejercicio es un juego, todo va contra tiempo y contra marcador, siempre hay un número que superar. De ahí sale la lógica de esta rutina: cada bloque tiene un número, no una duración vaga.</p>
-        <p><b>Por qué cansado al final.</b> Tirar con las piernas frescas es fácil. El tiro que importa es el del final del partido. Por eso los tiros libres y el peaje van últimos, cuando ya tiraste más de 80 veces.</p>
-        <p><b>Sobre el arco.</b> Noah Basketball trackeó cientos de millones de tiros y llegó a dos números: un ángulo de entrada de 45° y una profundidad de 11 pulgadas (apuntar un poco más atrás del centro del aro, no al frente). Durante años se enseñó que más arco es mejor; la realidad es que cuanto más alto tirás, más se amplifican las pequeñas inconsistencias. No es algo que puedas medir en la plaza, pero sirve como referencia de hacia dónde apuntar.</p>
-        <div class="porque-fuentes"><b>Fuentes:</b> Landin &amp; Hebert, interferencia contextual en tiro de básquet · Kyrie Irving (Breakthrough Basketball) · Brandon Payne / Bruce Fraser (Golden State Warriors) · Noah Basketball, "The Art and Science of 45/11" · Medidas de línea de tres: reglamento FIBA.</div>
+        <p><b>3 tiros por lugar y no 15.</b> Landin y Hebert compararon esquemas de práctica con seis posiciones de tiro: el de interferencia media — tres intentos y te movés — transfirió mejor al partido que repetir muchas veces seguidas desde el mismo lado.</p>
+        <p><b>Las 4 combinaciones de bandeja.</b> En el partido no elegís con qué pierna llegás ni con qué mano terminás. Kyrie Irving trabaja la definición cerca del aro variando ángulo, pierna de salto y mano.</p>
+        <p><b>Cansado al final.</b> Los libres y el peaje van últimos a propósito: el tiro que importa es el del final del partido.</p>
+        <p><b>Cuándo esperar un cambio.</b> 6 a 8 semanas. Con una sola pelota y sin reboteador, 60 triples por semana es poco volumen — la mitad del tiempo se va en ir a buscar la pelota.</p>
+        <div class="porque-fuentes"><b>Fuentes:</b> Landin &amp; Hebert (interferencia contextual en tiro) · Kyrie Irving (Breakthrough Basketball) · Brandon Payne / Bruce Fraser (Golden State) · Noah Basketball (45/11) · Reglamento FIBA.</div>
       </div></div>
     </div>
   </div>
@@ -1219,7 +1421,42 @@ document.querySelectorAll('#tabnav .tabs-scroll button').forEach(btn=>{
     document.querySelectorAll('#tabnav .tabs-scroll button').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+    const tab = document.getElementById('tab-'+btn.dataset.tab);
+    tab.classList.add('active');
+    resetSubmenus(tab);
+    showHeaderOnlyOnInicio(btn.dataset.tab);
+    window.scrollTo(0,0);
+  });
+});
+
+// El encabezado grande solo se muestra en Inicio
+function showHeaderOnlyOnInicio(tabName){
+  const h = document.getElementById('pageHeader');
+  if(h) h.hidden = (tabName !== 'inicio');
+}
+showHeaderOnlyOnInicio(
+  (document.querySelector('#tabnav .tabs-scroll button.active')||{dataset:{tab:'inicio'}}).dataset.tab
+);
+
+// ---- Menús de subtipos (drill-down) ----
+function resetSubmenus(scope){
+  (scope||document).querySelectorAll('.submenu').forEach(m=>m.hidden=false);
+  (scope||document).querySelectorAll('.subview').forEach(v=>v.hidden=true);
+}
+document.querySelectorAll('[data-open]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const tab = btn.closest('.tab');
+    resetSubmenus(tab);
+    tab.querySelectorAll('.submenu').forEach(m=>m.hidden=true);
+    const view = document.getElementById('sub-'+btn.dataset.open);
+    if(view) view.hidden = false;
+    window.scrollTo(0,0);
+  });
+});
+document.querySelectorAll('[data-back]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    resetSubmenus(btn.closest('.tab'));
+    window.scrollTo(0,0);
   });
 });
 
