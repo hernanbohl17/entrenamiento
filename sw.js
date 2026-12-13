@@ -1,4 +1,4 @@
-const CACHE_NAME = 'protocolo-cache-v1';
+const CACHE_NAME = 'protocolo-cache-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -23,20 +23,36 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Los videos no se guardan en caché: el navegador los pide por tramos
+// (respuestas 206) y eso rompe el almacenamiento, además de llenar
+// el espacio del teléfono. Van siempre directo a la red.
+function esVideo(url) {
+  try { return /\.(mp4|mov|webm|m4v)$/i.test(new URL(url).pathname); }
+  catch (e) { return false; }
+}
+
 self.addEventListener('fetch', (event) => {
-  // Network-first for navigation requests, cache-first for everything else
-  if (event.request.mode === 'navigate') {
+  const req = event.request;
+
+  if (req.method !== 'GET') return;
+  if (esVideo(req.url)) return;
+
+  // Navegación: primero la red, y si no hay internet, la copia guardada
+  if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request).catch(() => caches.match('./index.html'))
+      fetch(req).catch(() => caches.match('./index.html'))
     );
     return;
   }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(req).then((cached) => {
       if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+      return fetch(req).then((response) => {
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+        }
         return response;
       }).catch(() => cached);
     })
