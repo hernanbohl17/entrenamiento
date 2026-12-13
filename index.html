@@ -112,6 +112,10 @@ main{max-width:960px; margin:0 auto; padding:24px 16px 80px;}
 .card img{width:100%; height:260px; object-fit:contain; object-position:center; border-radius:0; margin-bottom:16px; background:#0f0906; display:block;}
 .exfig svg.exdraw{width:100%; height:260px; background:#0f0906; display:block; margin-bottom:16px;}
 .exfig.has-photo svg.exdraw{display:none;}
+.card video.exvid{width:100%; height:260px; object-fit:contain; background:#0f0906;
+  display:block; margin-bottom:16px; border-radius:0;}
+.card.has-video img, .card.has-video svg.exdraw{display:none !important;}
+.card.has-video .exfig{display:contents;}
 
 /* ---- Menú de subtipos (drill-down) ---- */
 .subview[hidden], .submenu[hidden]{display:none;}
@@ -149,6 +153,12 @@ main{max-width:960px; margin:0 auto; padding:24px 16px 80px;}
 .hoy table.mini tr:last-child td{border-bottom:none;}
 .hoy-nota{margin:10px 0 14px; font-size:.8rem; color:var(--text-faint); line-height:1.45;}
 .vlink{color:var(--accent); text-decoration:underline; text-underline-offset:3px;}
+.reglas3{display:grid; grid-template-columns:repeat(auto-fit,minmax(98px,1fr)); gap:8px; margin:0 0 10px;}
+.reglas3 > div{background:var(--card); border:1px solid var(--card-border);
+  border-top:2px solid var(--accent); border-radius:var(--radius); padding:10px 11px;}
+.reglas3 b{display:block; font-size:.8rem; margin-bottom:3px;}
+.reglas3 span{display:block; font-size:.72rem; color:var(--text-dim); line-height:1.35;}
+.reglas3-nota{margin:0 0 4px; font-size:.78rem; color:var(--text-faint); line-height:1.5;}
 .vlink:hover{color:#fff;}
 .hoy-sub{margin:18px 0 8px; padding-top:14px; border-top:1px solid var(--card-border);
   font-size:.72rem; color:var(--text-dim); letter-spacing:.06em; text-transform:uppercase; font-weight:600;}
@@ -439,8 +449,8 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
       <span class="sc-icon"><span class="material-symbols-outlined">wb_twilight</span></span>
       <span class="sc-body">
         <span class="sc-meta">10 movimientos · 12 min</span>
-        <h3>Despertar el cuerpo</h3>
-        <p>Para la mañana, al levantarte. Mueve todo el cuerpo sin estirar ni cansarte.</p>
+        <h3>CARs</h3>
+        <p>Controlled Articular Rotations. Para la mañana: mueve todo el cuerpo sin estirar ni cansarte.</p>
       </span>
       <span class="sc-go material-symbols-outlined">chevron_right</span>
     </button>
@@ -469,7 +479,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 
     <h2 class="section-title">Cómo se hace cada uno</h2>
     <div class="cards-row">
-      <div class="card">
+      <div class="card" data-ex="flexiones-brazos">
         <img src="images/flexiones-brazos.png" alt="Flexiones de brazos" onerror="this.remove()">
         <h3>Flexiones de brazos</h3>
         <div class="tags"><span class="tag">Ignición + 15 efectivas</span><span class="tag">1-2 min descanso</span></div>
@@ -477,7 +487,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
         <p class="tips">Codos a ~45° del torso, no pegados al cuerpo ni en cruz — es la posición que Athlean-X marca como la más segura para el hombro. Bajá hasta que el pecho casi toque el piso, escápulas libres, core y glúteos apretados como una tabla rígida. <b>Método:</b> serie de ignición hasta el fallo real, descanso de 15 segundos, y rondas de rest-pause hasta acumular 15 repeticiones efectivas — el mismo sistema que usás en Gimnasio. Si te resulta fácil llegar a las 15 en pocas rondas, subí la dificultad con pies elevados antes de sumar peso.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-ex="halo-kettlebell">
         <img src="images/halo-kettlebell.png" alt="Halo con kettlebell" onerror="this.remove()">
         <h3>Halo con Kettlebell</h3>
         <div class="tags"><span class="tag">2 series</span><span class="tag">8 vueltas x lado</span><span class="tag">Movilidad hombro</span></div>
@@ -485,7 +495,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
         <p class="tips">Peso liviano, la kettlebell viaja pegada a la cabeza en un círculo controlado. Core firme para que no se te vaya la zona lumbar hacia adelante al pasar la pesa por detrás. Movimiento lento, sin usar impulso: el objetivo es lubricar la articulación, no fatigar el hombro.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-ex="abdominales-dead-bug">
         <img src="images/abdominales-dead-bug.png" alt="Dead bug" onerror="this.remove()">
         <h3>Abdominales — Dead Bug</h3>
         <div class="tags"><span class="tag">3 series</span><span class="tag">8–10 x lado</span><span class="tag">Anti-extensión</span></div>
@@ -520,7 +530,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 
     <h2 class="section-title">Cómo se hace cada uno</h2>
     <div class="cards-row">
-      <div class="card">
+      <div class="card" data-ex="kot-reverse-nordic">
         <img src="images/kot-reverse-nordic.png" alt="Reverse Nordic - lean back arrodillado" onerror="this.remove()">
         <h3>Reverse Nordic (Lean Back)</h3>
         <div class="tags"><span class="tag">3 series</span><span class="tag">6–8 reps</span><span class="tag">Cuádriceps excéntrico</span></div>
@@ -528,7 +538,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
         <p class="tips">Arrodillado sobre una superficie blanda, rodillas a lo ancho de la cadera, glúteos y abdomen apretados. Mantené una línea recta entre rodillas, cadera y hombros, e inclinate hacia atrás lo más lento y controlado que puedas sin que la cadera se doble — ahí es donde trabaja el cuádriceps. Volvé a subir con el mismo control. <b>Para empezar:</b> hacelo con menos rango de movimiento, o poné un sillón/banco detrás tuyo como red de seguridad para no tener miedo de caer. No hace falta llegar muy atrás las primeras semanas.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-ex="kot-atg-split-squat">
         <img src="images/kot-atg-split-squat.png" alt="ATG Split Squat" onerror="this.remove()">
         <h3>ATG Split Squat</h3>
         <div class="tags"><span class="tag">2 series</span><span class="tag">10 x pierna</span><span class="tag">Rodilla + tobillo</span></div>
@@ -536,7 +546,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
         <p class="tips">Pie de adelante sobre una cuña o disco chico (talón elevado unos centímetros), pie de atrás relajado detrás tuyo. Bajá dejando que la rodilla de adelante viaje hacia adelante, más allá de la punta del pie ("knees over toes"), hasta donde te resulte cómodo — no hace falta tocar el piso. Subí controlado. <b>Para empezar:</b> sin elevar el talón y con rango parcial, sumando profundidad de a poco semana a semana.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-ex="kot-tibialis-raise">
         <img src="images/kot-tibialis-raise.png" alt="Tibialis raise apoyado en la pared" onerror="this.remove()">
         <h3>Tibialis Raise</h3>
         <div class="tags"><span class="tag">2 series</span><span class="tag">15–20 reps</span><span class="tag">Tobillo/espinilla</span></div>
@@ -544,7 +554,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
         <p class="tips">Parado, espalda apoyada contra la pared, talones a unos 20-30cm de distancia de la pared. Sin mover la pierna, llevá la punta del pie hacia arriba (hacia la espinilla) tan lejos como puedas, y bajá controlado. Es un ejercicio que casi nadie entrena y que, según Ben Patrick, protege la espinilla y el tobillo en saltos y carrera.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-ex="kot-caminata-atras">
         <img src="images/kot-caminata-atras.png" alt="Caminata hacia atrás" onerror="this.remove()">
         <h3>Caminata hacia atrás</h3>
         <div class="tags"><span class="tag">2 min</span><span class="tag">Ritmo suave</span><span class="tag">Rodilla</span></div>
@@ -552,7 +562,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
         <p class="tips">Caminá hacia atrás en línea recta (afuera, en una cinta, o yendo y viniendo en una habitación libre de obstáculos), pasos cortos y controlados, mirando por encima del hombro cada tanto para orientarte. Es uno de los ejercicios más simples que recomienda Ben Patrick: reduce la fuerza de corte en la rodilla comparado con caminar hacia adelante, ideal para gente con dolor de rodilla activo.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-ex="kot-nordic-curl-asistido">
         <img src="images/kot-nordic-curl-asistido.png" alt="Nordic curl asistido" onerror="this.remove()">
         <h3>Nordic Curl asistido</h3>
         <div class="tags"><span class="tag">2 series</span><span class="tag">5 reps</span><span class="tag">Isquiotibiales</span></div>
@@ -566,57 +576,19 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <div class="subview" id="sub-basico-manana" hidden>
     <button class="subback" data-back="basico"><span class="material-symbols-outlined">arrow_back</span> Básico</button>
 
-    <h2 class="section-title">Despertar el cuerpo</h2>
-    <p class="section-sub">12 minutos. Al levantarte, sin equipo, en el lugar.</p>
+    <h2 class="section-title">CARs</h2>
+    <p class="section-sub">Controlled Articular Rotations · 12 minutos, al levantarte, sin equipo.</p>
 
-    <div class="hoy">
-      <div class="hoy-label">Lo que hacés hoy</div>
-      <p class="hoy-nota" style="margin-top:0">En este orden. Cada círculo tarda unos <b>10 segundos</b>: es lento a propósito.</p>
-      <div class="table-wrap"><table class="mini fit lista"><thead><tr><th>N°</th><th>Movimiento</th><th>Cuánto</th></tr></thead><tbody>
-          <tr><td>1</td><td>Cuello</td><td>3 círculos por lado</td></tr>
-          <tr><td>2</td><td>Gato–camello</td><td>10 repeticiones</td></tr>
-          <tr><td>3</td><td>Hombros</td><td>3 por brazo, en cada dirección</td></tr>
-          <tr><td>4</td><td>Codos</td><td>5 por brazo</td></tr>
-          <tr><td>5</td><td>Muñecas</td><td>5 por mano, en cada dirección</td></tr>
-          <tr><td>6</td><td>Rotación torácica</td><td>5 por lado</td></tr>
-          <tr><td>7</td><td>Cadera</td><td>3 por pierna, en cada dirección</td></tr>
-          <tr><td>8</td><td>Tobillos</td><td>10 círculos por pie</td></tr>
-          <tr><td>9</td><td>Dedos del pie</td><td>10 repeticiones por pie</td></tr>
-          <tr><td>10</td><td>Sentadilla profunda</td><td>60 segundos</td></tr>
-      </tbody></table></div>
+    <div class="reglas3">
+      <div><b>Lento</b><span>Sin impulso. Si se acelera solo, dejó de servir.</span></div>
+      <div><b>Sin dolor</b><span>Si algo pincha, rodeá esa zona.</span></div>
+      <div><b>Es un chequeo</b><span>Lo que hoy se sienta distinto, cuidalo al entrenar.</span></div>
     </div>
-
-    <div class="hoy">
-      <div class="hoy-label">Las 3 reglas</div>
-      <div class="table-wrap"><table class="mini fit"><tbody>
-        <tr><td><b>Lento</b></td><td>Sin impulso. Si el movimiento se acelera solo, dejó de servir.</td></tr>
-        <tr><td><b>Sin dolor</b></td><td>Si algo pincha, rodeá esa zona. No pases por el dolor.</td></tr>
-        <tr><td><b>Es un chequeo</b></td><td>Si hoy una articulación se siente distinta, ya sabés qué cuidar en el entrenamiento del día.</td></tr>
-      </tbody></table></div>
-      <p class="hoy-nota">Esto <b>no es elongación</b>. No buscás estirar al máximo: buscás que cada articulación recorra todo lo que puede, con control. Por eso no duele y por eso se puede hacer todos los días.</p>
-    </div>
-
-    <div class="hoy">
-      <div class="hoy-label">Verlo en video</div>
-      <p class="hoy-nota" style="margin-top:0">La misma rutina seguida, articulación por articulación:</p>
-      <p class="hoy-nota"><a class="vlink" href="https://www.youtube.com/watch?v=44PpMgjQo_Q" target="_blank" rel="noopener noreferrer">En español — Movilidad articular para todo el cuerpo con CARs</a><br>
-      <a class="vlink" href="https://www.youtube.com/watch?v=p_WqlqgfNrc" target="_blank" rel="noopener noreferrer">En inglés — Breathe and Flow, Full Body CARs (~9 min, se sigue mirando)</a></p>
-    </div>
-
-    <div class="hoy">
-      <div class="hoy-label">Cuándo uso esto y cuándo uso 05 Movilidad</div>
-      <div class="table-wrap"><table class="mini fit"><thead><tr><th></th><th>Acá (mañana)</th><th>05 Movilidad</th></tr></thead><tbody>
-        <tr><td><b>Cuándo</b></td><td>Recién levantado, en frío</td><td>Después de entrenar, en caliente</td></tr>
-        <tr><td><b>Qué</b></td><td>Movimiento, círculos</td><td>Posiciones sostenidas</td></tr>
-        <tr><td><b>Cuánto</b></td><td>12 min, todos los días</td><td>2–3 veces por semana</td></tr>
-        <tr><td><b>Para qué</b></td><td>Despertar y chequear</td><td>Ganar rango y descomprimir</td></tr>
-      </tbody></table></div>
-      <p class="hoy-nota">No los mezcles: los estiramientos largos de 05 Movilidad, hechos en frío a la mañana, rinden poco y encima arrancás el día tirando de un músculo rígido.</p>
-    </div>
+    <p class="reglas3-nota">No es elongación: no buscás estirar al máximo, sino que cada articulación recorra todo lo que puede con control. Por eso no duele y por eso se puede hacer todos los días.</p>
 
     <h2 class="section-title">Cómo se hace cada uno</h2>
     <div class="cards-row">
-      <div class="card"><div class="exfig"><img src="images/mov-cuello.png" alt="Círculos de cuello" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculos de cuello">
+      <div class="card" data-ex="mov-cuello"><div class="exfig"><img src="images/mov-cuello.png" alt="Círculos de cuello" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculos de cuello">
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round">
 <path d="M170 132 L170 154"/><path d="M118 160 L222 160"/><path d="M118 160 L108 200"/><path d="M222 160 L232 200"/></g>
 <circle cx="170" cy="104" r="26" fill="#F3E9E4"/>
@@ -624,7 +596,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 <path d="M222 88 L231 100 L217 104" fill="none" stroke="#ff4500" stroke-width="3" stroke-linecap="round"/>
 <text x="40" y="226" fill="#6b4a3e" font-size="11" font-family="system-ui">círculos lentos, los hombros no se mueven</text>
 </svg></div><h3>Círculos de cuello</h3><div class="tags"><span class="tag">3 círculos por lado</span></div><span class="tips-label">Tips Pro de ejecución</span><p class="tips">Sentado o parado, hombros quietos. Llevá el mentón al pecho, después una oreja al hombro, la nuca atrás y la otra oreja, dibujando un círculo completo y lento. Si en algún punto se siente un pinchazo, rodeá esa zona en vez de pasar por ella. Los hombros no acompañan el movimiento: si se mueven, estás haciendo trampa con el trapecio.</p></div>
-      <div class="card"><div class="exfig"><img src="images/mov-gato-camello.png" alt="Gato y camello" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gato y camello en cuadrupedia">
+      <div class="card" data-ex="mov-gato-camello"><div class="exfig"><img src="images/mov-gato-camello.png" alt="Gato y camello" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gato y camello en cuadrupedia">
 <line x1="50" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M118 164 L118 230"/><path d="M234 164 L234 230"/>
@@ -637,7 +609,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 <text x="40" y="76" fill="#6b4a3e" font-size="11" font-family="system-ui">redondear arriba (gato)</text>
 <text x="40" y="92" fill="#6b4a3e" font-size="11" font-family="system-ui">hundir abajo (camello)</text>
 </svg></div><h3>Gato y camello</h3><div class="tags"><span class="tag">10 repeticiones</span></div><span class="tips-label">Tips Pro de ejecución</span><p class="tips">En cuatro patas, manos debajo de los hombros y rodillas debajo de la cadera. Redondeá la espalda hacia arriba metiendo el mentón (gato) y después hundila llevando el pecho adelante y la mirada arriba (camello). Vértebra por vértebra, no de un golpe. Este es el movimiento que genera calor: por eso va segundo y no al final.</p></div>
-      <div class="card"><div class="exfig"><img src="images/mov-hombro-cars.png" alt="Círculo de hombro" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculo completo de hombro con brazo estirado">
+      <div class="card" data-ex="mov-hombro-cars"><div class="exfig"><img src="images/mov-hombro-cars.png" alt="Círculo de hombro" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculo completo de hombro con brazo estirado">
 <line x1="50" y1="232" x2="290" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M158 176 L146 230"/><path d="M158 176 L172 230"/><path d="M158 176 L158 124"/>
@@ -648,7 +620,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 <text x="28" y="204" fill="#6b4a3e" font-size="11" font-family="system-ui">brazo estirado;</text>
 <text x="28" y="220" fill="#6b4a3e" font-size="11" font-family="system-ui">el cuerpo no acompaña</text>
 </svg></div><h3>Círculo de hombro</h3><div class="tags"><span class="tag">3 por brazo, en cada dirección</span></div><span class="tips-label">Tips Pro de ejecución</span><p class="tips">Parado, un brazo estirado al frente con el puño cerrado. Subí el brazo hasta arriba pegado a la oreja, llevalo hacia atrás lo más lejos que puedas, bajalo por detrás del cuerpo y volvé al frente. Es un círculo completo, lo más grande que tu hombro permita. <b>La regla:</b> el resto del cuerpo no se mueve — si para llegar atrás tenés que arquear la espalda o girar el torso, llegaste al límite real de ese hombro y ahí es donde se trabaja.</p></div>
-      <div class="card"><div class="exfig"><img src="images/mov-codo.png" alt="Círculo de codo" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculo de codo: flexión y giro del antebrazo">
+      <div class="card" data-ex="mov-codo"><div class="exfig"><img src="images/mov-codo.png" alt="Círculo de codo" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculo de codo: flexión y giro del antebrazo">
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M64 128 L196 136"/><path d="M196 136 L222 68"/></g>
 <circle cx="56" cy="128" r="12" fill="#F3E9E4"/>
@@ -658,7 +630,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 <text x="38" y="196" fill="#6b4a3e" font-size="11" font-family="system-ui">el brazo de arriba no se mueve;</text>
 <text x="38" y="212" fill="#6b4a3e" font-size="11" font-family="system-ui">estirás, flexionás y girás la palma</text>
 </svg></div><h3>Círculo de codo</h3><div class="tags"><span class="tag">5 por brazo</span></div><span class="tips-label">Tips Pro de ejecución</span><p class="tips">Brazo estirado al frente a la altura del hombro, palma hacia arriba. Flexioná el codo llevando la mano al hombro y volvé a estirar, y en cada repetición girá la palma: arriba al flexionar, abajo al estirar. <b>El brazo de arriba no se mueve</b> — si el codo baja o se va para el costado, estás moviendo el hombro. Parece menor, pero el codo es la articulación que paga cuando hacés dominadas y press con poco rango.</p></div>
-      <div class="card"><div class="exfig"><img src="images/mov-muneca.png" alt="Círculo de muñeca" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculo de muñeca con el antebrazo quieto">
+      <div class="card" data-ex="mov-muneca"><div class="exfig"><img src="images/mov-muneca.png" alt="Círculo de muñeca" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculo de muñeca con el antebrazo quieto">
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M60 152 L186 152"/><path d="M186 152 L224 136"/></g>
 <path d="M120 182 L180 182" stroke="#6b4a3e" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -667,7 +639,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 <text x="38" y="78" fill="#6b4a3e" font-size="11" font-family="system-ui">puño cerrado, antebrazo quieto;</text>
 <text x="38" y="94" fill="#6b4a3e" font-size="11" font-family="system-ui">solo gira la mano</text>
 </svg></div><h3>Círculo de muñeca</h3><div class="tags"><span class="tag">5 por mano, en cada dirección</span></div><span class="tips-label">Tips Pro de ejecución</span><p class="tips">Brazo estirado al frente con el puño cerrado y firme. Dibujá un círculo completo con la mano llegando al final del recorrido en los cuatro puntos: muñeca bien hacia abajo, bien hacia arriba y a los dos costados. El antebrazo queda quieto. El puño cerrado no es un detalle: es lo que obliga a la muñeca a trabajar con tensión en vez de colgar.</p></div>
-      <div class="card"><div class="exfig"><img src="images/mov-rotacion-toracica.png" alt="Rotación torácica en cuadrupedia" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotación torácica en cuadrupedia con mano en la nuca">
+      <div class="card" data-ex="mov-rotacion-toracica"><div class="exfig"><img src="images/mov-rotacion-toracica.png" alt="Rotación torácica en cuadrupedia" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotación torácica en cuadrupedia con mano en la nuca">
 <line x1="50" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M128 166 L128 230"/><path d="M240 166 L240 230"/><path d="M128 166 L240 166"/>
@@ -678,7 +650,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 <text x="34" y="68" fill="#6b4a3e" font-size="11" font-family="system-ui">mano en la nuca,</text>
 <text x="34" y="84" fill="#6b4a3e" font-size="11" font-family="system-ui">el codo al techo</text>
 </svg></div><h3>Rotación torácica en cuadrupedia</h3><div class="tags"><span class="tag">5 por lado</span></div><span class="tips-label">Tips Pro de ejecución</span><p class="tips">En cuatro patas, una mano en la nuca. Llevá ese codo hacia abajo buscando el brazo de apoyo, y después abrí girando hasta que el codo apunte al techo, siguiendo el movimiento con la mirada. La cadera queda cuadrada y quieta: el giro sale de la espalda alta, no de la zona lumbar.</p></div>
-      <div class="card"><div class="exfig"><img src="images/mov-cadera-cars.png" alt="Círculo de cadera" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculo de cadera en cuadrupedia">
+      <div class="card" data-ex="mov-cadera-cars"><div class="exfig"><img src="images/mov-cadera-cars.png" alt="Círculo de cadera" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculo de cadera en cuadrupedia">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M112 164 L112 230"/><path d="M222 164 L222 230"/><path d="M112 164 L222 164"/>
@@ -689,7 +661,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 <text x="40" y="92" fill="#6b4a3e" font-size="11" font-family="system-ui">la espalda queda quieta;</text>
 <text x="40" y="108" fill="#6b4a3e" font-size="11" font-family="system-ui">solo gira la cadera</text>
 </svg></div><h3>Círculo de cadera</h3><div class="tags"><span class="tag">3 por pierna, en cada dirección</span></div><span class="tips-label">Tips Pro de ejecución</span><p class="tips">En cuatro patas. Llevá una rodilla hacia el pecho, después abrila hacia el costado lo más alto que puedas, seguí llevándola hacia atrás y volvé al inicio. Rodilla doblada todo el tiempo. <b>La regla:</b> la espalda queda quieta. Si la cadera se te va de lado o la lumbar se arquea para que la pierna llegue más alto, achicá el círculo.</p></div>
-      <div class="card"><div class="exfig"><img src="images/mov-tobillos.png" alt="Círculos de tobillo" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculos de tobillo con la pierna estirada">
+      <div class="card" data-ex="mov-tobillos"><div class="exfig"><img src="images/mov-tobillos.png" alt="Círculos de tobillo" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Círculos de tobillo con la pierna estirada">
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M78 124 L96 168"/><path d="M96 168 L206 196"/><path d="M206 196 L244 180"/></g>
 <ellipse cx="226" cy="190" rx="48" ry="40" fill="none" stroke="#ff4500" stroke-width="3" stroke-dasharray="7 6"/>
@@ -697,7 +669,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 <text x="48" y="64" fill="#6b4a3e" font-size="11" font-family="system-ui">pierna estirada y quieta;</text>
 <text x="48" y="80" fill="#6b4a3e" font-size="11" font-family="system-ui">solo gira el pie</text>
 </svg></div><h3>Círculos de tobillo</h3><div class="tags"><span class="tag">10 círculos por pie</span></div><span class="tips-label">Tips Pro de ejecución</span><p class="tips">Sentado, una pierna estirada al frente. Dibujá círculos lentos y grandes con el pie, llegando al final del recorrido en cada punto: punta bien estirada, punta bien hacia vos, y los dos costados. La rodilla no se mueve. Es la articulación que más se abandona y de la que depende aterrizar bien.</p></div>
-      <div class="card"><div class="exfig"><img src="images/mov-dedos-pie.png" alt="Dedos del pie" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Movilidad de los dedos del pie">
+      <div class="card" data-ex="mov-dedos-pie"><div class="exfig"><img src="images/mov-dedos-pie.png" alt="Dedos del pie" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Movilidad de los dedos del pie">
 <line x1="40" y1="212" x2="300" y2="212" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M104 72 L124 164"/><path d="M124 164 L216 178"/></g>
@@ -710,7 +682,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
 <text x="38" y="234" fill="#6b4a3e" font-size="11" font-family="system-ui">dedos bien arriba y bien abajo;</text>
 <text x="38" y="250" fill="#6b4a3e" font-size="11" font-family="system-ui">después abrilos y separalos</text>
 </svg></div><h3>Dedos del pie</h3><div class="tags"><span class="tag">10 repeticiones por pie</span></div><span class="tips-label">Tips Pro de ejecución</span><p class="tips">Parado o sentado, con la planta apoyada. Levantá todos los dedos lo más alto que puedas manteniendo la planta en el piso, y después curvalos hacia abajo. Después intentá abrirlos y separarlos entre sí. Es la parte del cuerpo más abandonada: viven 16 horas por día apretados dentro de una zapatilla, y el agarre del pie es lo primero que falla al frenar y cambiar de dirección.</p></div>
-      <div class="card"><div class="exfig"><img src="images/mov-sentadilla-profunda.png" alt="Sentadilla profunda sostenida" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sentadilla profunda sostenida">
+      <div class="card" data-ex="mov-sentadilla-profunda"><div class="exfig"><img src="images/mov-sentadilla-profunda.png" alt="Sentadilla profunda sostenida" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sentadilla profunda sostenida">
 <line x1="50" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M160 224 L204 178"/><path d="M204 178 L150 202"/><path d="M150 202 L162 142"/>
@@ -733,6 +705,12 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
         <p><b>Siendo honesto con la evidencia.</b> Lo bien respaldado es lo primero: dinámico antes que estático largo en frío, y que mover una articulación por todo su rango de forma regular ayuda a conservar ese rango. Las afirmaciones más fuertes del sistema FRC — remodelación del tejido, cambios en la cápsula articular — son del propio sistema y no tienen el mismo nivel de respaldo independiente. No las hace falsas, pero no te las vendo como ciencia cerrada.</p>
         <div class="porque-fuentes"><b>Fuentes:</b> Behm DG &amp; Chaouachi A, "A review of the acute effects of static and dynamic stretching on performance", <i>Eur J Appl Physiol</i> 111(11):2633–51, 2011 · Kay &amp; Blazevich, <i>Med Sci Sports Exerc</i>, 2012 (el perjuicio se concentra en sostener ≥60 s) · Dr. Andreo Spina, Functional Range Conditioning (CARs) · ACE Fitness, "Controlled Articular Rotations", 2024.</div>
       </div></div>
+    </div>
+
+    <div class="hoy" style="margin-top:26px">
+      <div class="hoy-label">Verlo en video</div>
+      <p class="hoy-nota" style="margin-top:0"><a class="vlink" href="https://www.youtube.com/watch?v=p_WqlqgfNrc" target="_blank" rel="noopener noreferrer">Breathe and Flow — Full Body CARs</a><br>
+      La rutina completa, articulación por articulación. Está en inglés, pero se sigue mirando.</p>
     </div>
   </div>
 
@@ -840,7 +818,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <h2 class="section-title">Cómo se hace cada uno</h2>
   <div class="day-header">Día 1 y 4 — Piernas Implacables (Secuencias 1 a 5, en orden)</div>
 
-  <div class="card">
+  <div class="card" data-ex="hidrantes">
     <div class="img-row">
       <figure><img src="images/hidrantes.png" alt="Hidrantes"><figcaption>Hidrantes</figcaption></figure>
       <figure><img src="images/f1-seq1-hold-sentadilla-puntillas.png" alt="Hold sentadilla de puntillas"><figcaption>Hold</figcaption></figure>
@@ -860,7 +838,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips"><b>Hidrantes:</b> apoyo en cuatro puntos, levantá la rodilla hacia el costado sin rotar la cadera, empujá con el glúteo medio, no con la zona lumbar (10 adelante, 10 atrás, 10 al costado, por pierna). <b>Hold de sentadilla de puntillas:</b> sentadilla parcial parado en la punta de los pies, core firme, peso repartido en los metatarsos. <b>Bomba:</b> mismos rangos, pulsos cortos sin perder la altura del talón. Cerrá con el estiramiento de flexor de cadera, 30s por lado, sin rebotar.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="hidrantes">
     <div class="img-row">
       <figure><img src="images/hidrantes.png" alt="Hidrantes"><figcaption>Hidrantes</figcaption></figure>
       <figure><img src="images/f1-seq2-hold-estocada.png" alt="Hold estocada"><figcaption>Hold</figcaption></figure>
@@ -880,7 +858,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips"><b>Hold de estocada:</b> rodilla de adelante alineada con el pie (no colapsa hacia adentro), torso alto, sostené la posición baja sin apoyar la rodilla trasera. <b>Bomba:</b> pulsos pequeños en el mismo rango, sin bloquear la respiración.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="hidrantes">
     <div class="img-row">
       <figure><img src="images/hidrantes.png" alt="Hidrantes"><figcaption>Hidrantes</figcaption></figure>
       <figure><img src="images/f1-seq3-hold-bulgara.png" alt="Hold búlgara"><figcaption>Hold</figcaption></figure>
@@ -900,7 +878,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">Pie trasero apoyado en un banco, peso casi todo en la pierna de adelante. En el hold, torso ligeramente inclinado adelante sin perder el equilibrio; en la bomba, pulsos cortos controlando que la rodilla no se vaya hacia adentro.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="hidrantes">
     <div class="img-row">
       <figure><img src="images/hidrantes.png" alt="Hidrantes"><figcaption>Hidrantes</figcaption></figure>
       <figure><img src="images/f1-seq4-hold-peso-muerto.png" alt="Hold peso muerto"><figcaption>Hold</figcaption></figure>
@@ -920,7 +898,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">Bisagra de cadera con piernas casi rectas, espalda neutra (no redondeada), el movimiento sale de la cadera, no de la lumbar. En el hold, sostené el punto de máximo estiramiento de isquiotibiales que puedas controlar.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="hidrantes">
     <div class="img-row">
       <figure><img src="images/hidrantes.png" alt="Hidrantes"><figcaption>Hidrantes</figcaption></figure>
       <figure><img src="images/f1-seq5-hold-vup.png" alt="Hold V-up"><figcaption>Hold</figcaption></figure>
@@ -943,13 +921,13 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <div class="day-header">Día 2 y 5 — Cuerpo Total Implacable (7 holds encadenados, sin secuencias)</div>
   <p class="section-sub">Hacé los 7 ejercicios seguidos, sin pre-fatiga ni estiramiento entre medio. <b>Semana 1: 30s · Semana 2: 60s · Semana 3: 90s · Semana 4: descarga</b> (volvé a 30s o bajá volumen).</p>
 
-  <div class="card"><img src="images/ja-f1-tb-1-flexion-hold.png" alt="Mantener la flexión"><h3>1. Mantener la flexión (push-up hold)</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Sostené la posición baja de la flexión, codos cerca del cuerpo (~45°), cuerpo en línea recta de cabeza a talones, sin que la cadera se hunda.</p></div>
-  <div class="card"><img src="images/ja-f1-tb-2-dominada-hold.png" alt="Soporte de dominada"><h3>2. Soporte de dominada (pull-up hold)</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Mentón sobre la barra, escápulas activas hacia abajo y atrás, evitá que los hombros se encojan hacia las orejas.</p></div>
-  <div class="card"><img src="images/ja-f1-tb-3-aereo-hold.png" alt="Soporte aéreo"><h3>3. Soporte aéreo</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Core y hombros sostienen la posición, no el cuello. Buscá la técnica más controlada que puedas mantener todo el tiempo.</p></div>
-  <div class="card"><img src="images/ja-f1-tb-4-bicep-hold.png" alt="Mantener el bícep"><h3>4. Mantener el bícep</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codo fijo pegado al torso durante todo el mantenimiento, sostené el ángulo medio sin que el brazo empiece a temblar y perder la posición.</p></div>
-  <div class="card"><img src="images/ja-f1-tb-5-triceps-hold.png" alt="Mantener tríceps"><h3>5. Mantener la flexión de tríceps</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codos apuntando hacia atrás (no hacia los costados), sostené el ángulo medio de extensión sin que el codo se abra.</p></div>
-  <div class="card"><img src="images/ja-f1-tb-6-rana-hold.png" alt="Soporte tablón de rana"><h3>6. Soporte de tablón de rana</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Rodillas abiertas hacia los costados con los pies juntos, cadera baja y controlada, core firme.</p></div>
-  <div class="card"><img src="images/ja-f1-tb-7-lateral-hold.png" alt="Plancha lateral"><h3>7. Soporte en plancha lateral</h3><div class="tags"><span class="tag">30/60/90s x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera elevada en línea recta con el torso, no dejes que se hunda. Repetí el tiempo completo de cada lado.</p></div>
+  <div class="card" data-ex="ja-f1-tb-1-flexion-hold"><img src="images/ja-f1-tb-1-flexion-hold.png" alt="Mantener la flexión"><h3>1. Mantener la flexión (push-up hold)</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Sostené la posición baja de la flexión, codos cerca del cuerpo (~45°), cuerpo en línea recta de cabeza a talones, sin que la cadera se hunda.</p></div>
+  <div class="card" data-ex="ja-f1-tb-2-dominada-hold"><img src="images/ja-f1-tb-2-dominada-hold.png" alt="Soporte de dominada"><h3>2. Soporte de dominada (pull-up hold)</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Mentón sobre la barra, escápulas activas hacia abajo y atrás, evitá que los hombros se encojan hacia las orejas.</p></div>
+  <div class="card" data-ex="ja-f1-tb-3-aereo-hold"><img src="images/ja-f1-tb-3-aereo-hold.png" alt="Soporte aéreo"><h3>3. Soporte aéreo</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Core y hombros sostienen la posición, no el cuello. Buscá la técnica más controlada que puedas mantener todo el tiempo.</p></div>
+  <div class="card" data-ex="ja-f1-tb-4-bicep-hold"><img src="images/ja-f1-tb-4-bicep-hold.png" alt="Mantener el bícep"><h3>4. Mantener el bícep</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codo fijo pegado al torso durante todo el mantenimiento, sostené el ángulo medio sin que el brazo empiece a temblar y perder la posición.</p></div>
+  <div class="card" data-ex="ja-f1-tb-5-triceps-hold"><img src="images/ja-f1-tb-5-triceps-hold.png" alt="Mantener tríceps"><h3>5. Mantener la flexión de tríceps</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codos apuntando hacia atrás (no hacia los costados), sostené el ángulo medio de extensión sin que el codo se abra.</p></div>
+  <div class="card" data-ex="ja-f1-tb-6-rana-hold"><img src="images/ja-f1-tb-6-rana-hold.png" alt="Soporte tablón de rana"><h3>6. Soporte de tablón de rana</h3><div class="tags"><span class="tag">30/60/90s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Rodillas abiertas hacia los costados con los pies juntos, cadera baja y controlada, core firme.</p></div>
+  <div class="card" data-ex="ja-f1-tb-7-lateral-hold"><img src="images/ja-f1-tb-7-lateral-hold.png" alt="Plancha lateral"><h3>7. Soporte en plancha lateral</h3><div class="tags"><span class="tag">30/60/90s x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera elevada en línea recta con el torso, no dejes que se hunda. Repetí el tiempo completo de cada lado.</p></div>
   </div>
 
   <!-- ---------- FASE 2 ---------- -->
@@ -989,7 +967,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <h2 class="section-title">Cómo se hace cada uno</h2>
   <div class="day-header">Día 1 y 4 — Piernas de Poder (Secuencias 6 a 10, en orden)</div>
 
-  <div class="card">
+  <div class="card" data-ex="puente-gluteos">
     <div class="img-row">
       <figure><img src="images/puente-gluteos.png" alt="Puente de glúteos"><figcaption>Puente glúteos</figcaption></figure>
       <figure><img src="images/f2-seq6-hold-sentadilla-sentada.png" alt="Hold sentadilla sentada"><figcaption>Hold</figcaption></figure>
@@ -1009,7 +987,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips"><b>Puente de glúteos:</b> apretá fuerte arriba, empujando con el talón, sin arquear la lumbar. <b>Sentadilla sentada (hold):</b> sentadilla profunda sostenida, pecho arriba, rodillas siguiendo la punta del pie — después del hold, directo a las repeticiones sin pausa. <b>Estocada buttkicker:</b> estocada dinámica combinada con talón al glúteo — controlá el aterrizaje antes de repetir.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="puente-gluteos">
     <div class="img-row">
       <figure><img src="images/puente-gluteos.png" alt="Puente de glúteos"><figcaption>Puente glúteos</figcaption></figure>
       <figure><img src="images/f2-seq7-hold-estocada.png" alt="Hold estocada inversa"><figcaption>Hold</figcaption></figure>
@@ -1029,7 +1007,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips"><b>Estocada inversa (hold):</b> paso hacia atrás, rodilla trasera casi al piso, peso en el talón delantero. <b>Salto tuck:</b> despegue con las dos piernas llevando las rodillas al pecho — aterrizá suave con las rodillas alineadas.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="puente-gluteos">
     <div class="img-row">
       <figure><img src="images/puente-gluteos.png" alt="Puente de glúteos"><figcaption>Puente glúteos</figcaption></figure>
       <figure><img src="images/f2-seq8-levantamiento-muerto-burpee.png" alt="Levantamiento muerto burpee"><figcaption>Combo</figcaption></figure>
@@ -1049,7 +1027,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips"><b>Levantamiento muerto burpee:</b> combina la bisagra de cadera del peso muerto con la bajada a plancha del burpee — mantené la espalda neutra en cada transición. <b>Salto de caja sentada:</b> arrancás sentado (sin impulso de brazos) y saltás al cajón — la caja sube de altura cada semana mientras bajan las repeticiones: menos volumen, más intensidad.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="puente-gluteos">
     <div class="img-row">
       <figure><img src="images/puente-gluteos.png" alt="Puente de glúteos"><figcaption>Puente glúteos</figcaption></figure>
       <figure><img src="images/f2-seq9-hold-peso-muerto.png" alt="Hold peso muerto"><figcaption>Hold</figcaption></figure>
@@ -1069,7 +1047,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips"><b>Peso muerto piernas rectas (hold):</b> igual que en Fase 1 pero con foco en tiempo bajo tensión, seguido de reps dinámicas. <b>Buttkicker a una pierna:</b> talón al glúteo en apoyo unilateral — controlá la cadera para que no rote.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="elevacion-pantorrillas-peso">
     <div class="img-row">
       <figure><img src="images/elevacion-pantorrillas-peso.png" alt="Elevación de pantorrillas con peso"><figcaption>Ejercicio</figcaption></figure>
       <figure><img src="images/estiramiento-pantorrilla.png" alt="Estiramiento de pantorrilla"><figcaption>Estiramiento</figcaption></figure>
@@ -1083,13 +1061,13 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <div class="day-header">Día 2 y 5 — Cuerpo Total (hold + 10 repeticiones)</div>
   <p class="section-sub">Cada ejercicio se sostiene en isometría y, apenas termina el tiempo, hacés 10 repeticiones dinámicas sin pausa. El hold baja de tiempo cada semana, no sube. <b>Semana 5: 30s+10 · Semana 6: 20s+10 · Semana 7: 10s+10 · Semana 8: descarga.</b></p>
 
-  <div class="card"><img src="images/ja-f2-tba-1-flexion-10reps.png" alt="Flexiones más 10 reps"><h3>1. Flexión: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Sostené abajo con los codos a 45°, y al cortar el tiempo hacé las 10 flexiones completas sin perder la técnica.</p></div>
-  <div class="card"><img src="images/ja-f2-tba-2-dominada-10reps.png" alt="Dominada más 10 reps"><h3>2. Dominada: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Mentón sobre la barra en el hold, escápulas activas. Priorizá el rango completo por sobre la velocidad en las 10 reps.</p></div>
-  <div class="card"><img src="images/ja-f2-tba-3-aereo-10reps.png" alt="Aéreo más 10 reps"><h3>3. Soporte aéreo: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">El core sostiene la posición, no el cuello ni la lumbar. Bajá la exigencia si notás que perdés técnica.</p></div>
-  <div class="card"><img src="images/ja-f2-tba-4-bicep-10reps.png" alt="Bícep más 10 reps"><h3>4. Bícep: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codo fijo durante el hold y las 10 repeticiones — no lo dejes viajar hacia adelante para ayudarte con impulso.</p></div>
-  <div class="card"><img src="images/ja-f2-tba-5-triceps-10reps.png" alt="Tríceps más 10 reps"><h3>5. Tríceps: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codos apuntando atrás durante todo el ejercicio, tanto en el hold como en las repeticiones.</p></div>
-  <div class="card"><img src="images/ja-f2-tba-6-rana-10reps.png" alt="Rana más 10 reps"><h3>6. Plancha de rana: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera baja y controlada en el hold; en las repeticiones, mové la cadera sin perder la posición de rodillas abiertas.</p></div>
-  <div class="card"><img src="images/ja-f2-tba-7-lateral-10reps.png" alt="Lateral más 10 reps"><h3>7. Plancha lateral: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10 x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera elevada durante el hold; en las repeticiones, subí y bajá en rango corto sin tocar el piso. Ambos lados.</p></div>
+  <div class="card" data-ex="ja-f2-tba-1-flexion-10reps"><img src="images/ja-f2-tba-1-flexion-10reps.png" alt="Flexiones más 10 reps"><h3>1. Flexión: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Sostené abajo con los codos a 45°, y al cortar el tiempo hacé las 10 flexiones completas sin perder la técnica.</p></div>
+  <div class="card" data-ex="ja-f2-tba-2-dominada-10reps"><img src="images/ja-f2-tba-2-dominada-10reps.png" alt="Dominada más 10 reps"><h3>2. Dominada: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Mentón sobre la barra en el hold, escápulas activas. Priorizá el rango completo por sobre la velocidad en las 10 reps.</p></div>
+  <div class="card" data-ex="ja-f2-tba-3-aereo-10reps"><img src="images/ja-f2-tba-3-aereo-10reps.png" alt="Aéreo más 10 reps"><h3>3. Soporte aéreo: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">El core sostiene la posición, no el cuello ni la lumbar. Bajá la exigencia si notás que perdés técnica.</p></div>
+  <div class="card" data-ex="ja-f2-tba-4-bicep-10reps"><img src="images/ja-f2-tba-4-bicep-10reps.png" alt="Bícep más 10 reps"><h3>4. Bícep: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codo fijo durante el hold y las 10 repeticiones — no lo dejes viajar hacia adelante para ayudarte con impulso.</p></div>
+  <div class="card" data-ex="ja-f2-tba-5-triceps-10reps"><img src="images/ja-f2-tba-5-triceps-10reps.png" alt="Tríceps más 10 reps"><h3>5. Tríceps: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codos apuntando atrás durante todo el ejercicio, tanto en el hold como en las repeticiones.</p></div>
+  <div class="card" data-ex="ja-f2-tba-6-rana-10reps"><img src="images/ja-f2-tba-6-rana-10reps.png" alt="Rana más 10 reps"><h3>6. Plancha de rana: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera baja y controlada en el hold; en las repeticiones, mové la cadera sin perder la posición de rodillas abiertas.</p></div>
+  <div class="card" data-ex="ja-f2-tba-7-lateral-10reps"><img src="images/ja-f2-tba-7-lateral-10reps.png" alt="Lateral más 10 reps"><h3>7. Plancha lateral: hold + 10 reps</h3><div class="tags"><span class="tag">30/20/10s + 10 x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera elevada durante el hold; en las repeticiones, subí y bajá en rango corto sin tocar el piso. Ambos lados.</p></div>
   </div>
 
   <!-- ---------- FASE 3 ---------- -->
@@ -1128,7 +1106,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <h2 class="section-title">Cómo se hace cada uno</h2>
   <div class="day-header">Día 1 y 4 — Piernas Explosivas (Secuencias 11 a 15, en orden)</div>
 
-  <div class="card">
+  <div class="card" data-ex="hidrantes">
     <div class="img-row">
       <figure><img src="images/hidrantes.png" alt="Hidrantes"><figcaption>Hidrante</figcaption></figure>
       <figure><img src="images/puente-gluteos.png" alt="Puente de glúteos"><figcaption>Puente</figcaption></figure>
@@ -1149,7 +1127,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips"><b>Combo hidrante/puente:</b> encadena la activación de glúteo medio del hidrante con el puente de glúteo en una sola serie continua. <b>Tijeras alternadas buttkicker:</b> alternás pierna adelante/atrás en el aire llevando el talón al glúteo — más difícil que el buttkicker a una pierna de la Fase 2.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="hidrantes">
     <div class="img-row">
       <figure><img src="images/hidrantes.png" alt="Hidrantes"><figcaption>Hidrante</figcaption></figure>
       <figure><img src="images/puente-gluteos.png" alt="Puente de glúteos"><figcaption>Puente</figcaption></figure>
@@ -1163,7 +1141,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips"><b>Salto con rodamiento hacia atrás:</b> después del salto, absorbés el aterrizaje rodando suavemente hacia atrás sobre la espalda (sin golpear la cabeza) y volvés a pararte — trabaja el control del cuerpo en el aire y la desaceleración.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="hidrantes">
     <div class="img-row">
       <figure><img src="images/hidrantes.png" alt="Hidrantes"><figcaption>Hidrante</figcaption></figure>
       <figure><img src="images/puente-gluteos.png" alt="Puente de glúteos"><figcaption>Puente</figcaption></figure>
@@ -1177,7 +1155,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips"><b>Salto bronco kick tuck:</b> combina una patada tipo "bronco" (manos al piso, patada de las piernas hacia atrás) con un salto tuck — de los ejercicios más exigentes del bloque, priorizá técnica antes que velocidad.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="hidrantes">
     <div class="img-row">
       <figure><img src="images/hidrantes.png" alt="Hidrantes"><figcaption>Hidrante</figcaption></figure>
       <figure><img src="images/puente-gluteos.png" alt="Puente de glúteos"><figcaption>Puente</figcaption></figure>
@@ -1191,7 +1169,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips"><b>Salto de profundidad de ataque:</b> caída desde una superficie elevada con rebote inmediato hacia arriba con máxima intención — contacto mínimo con el piso, el patrón "reactivo" que transfiere directo al salto vertical.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="elevacion-pantorrillas-peso">
     <div class="img-row">
       <figure><img src="images/elevacion-pantorrillas-peso.png" alt="Elevación de pantorrillas con peso"><figcaption>Ejercicio</figcaption></figure>
       <figure><img src="images/estiramiento-pantorrilla.png" alt="Estiramiento de pantorrilla"><figcaption>Estiramiento</figcaption></figure>
@@ -1205,13 +1183,13 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <div class="day-header">Día 2 y 5 — Cuerpo Total Explosivo (repeticiones máximas en 30s)</div>
   <p class="section-sub">Nada de holds: son <b>repeticiones máximas en 30 segundos</b> por ejercicio, semanas 9, 10 y 11. Objetivo: superar tu propia marca cada semana. Semana 12: descarga, cierre del programa.</p>
 
-  <div class="card"><img src="images/ja-f2-tbb-1-flexiones-palmada.png" alt="Flexiones con palmada"><h3>1. Flexiones con palmada</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Empuje explosivo para despegar las manos del piso y dar la palmada, aterrizaje suave con los codos listos para absorber.</p></div>
-  <div class="card"><img src="images/ja-f2-tbb-2-combo-dominada.png" alt="Combo dominada"><h3>2. Combo liberación de dominada</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Alterná entre dominada estricta y el componente de liberación/impulso, siempre controlando la bajada para proteger el hombro.</p></div>
-  <div class="card"><img src="images/ja-f2-tbb-3-limpio-prensa-aerea.png" alt="Limpio a prensa aérea"><h3>3. Limpio a la prensa aérea</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Tirón desde el piso o la cadera hasta los hombros ("limpio"), después empuje directo arriba de la cabeza. Cadera y core estabilizan.</p></div>
-  <div class="card"><img src="images/ja-f2-tbb-4-curl-biceps.png" alt="Curl de bíceps"><h3>4. Curl de bíceps</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codos fijos, rango completo, sin usar impulso de cadera — la velocidad viene de la contracción del bícep.</p></div>
-  <div class="card"><img src="images/ja-f2-tbb-5-flexion-pike-elevada.png" alt="Flexión pike elevada"><h3>5. Flexiones de pike elevadas</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Pies elevados, cadera alta formando una V invertida — cabeza entre los brazos, sin colapsar el cuello.</p></div>
-  <div class="card"><img src="images/ja-f2-tbb-6-rana-alterna.png" alt="Rana alterna"><h3>6. Plancha de rana alterna</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Desde la posición de rana, alterná llevando una rodilla hacia el pecho y después la otra, cadera baja y estable.</p></div>
-  <div class="card"><img src="images/ja-f2-tbb-7-plancha-lateral-dinamica.png" alt="Plancha lateral dinámica"><h3>7. Plancha lateral eléctrica</h3><div class="tags"><span class="tag">Máx reps / 30s x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Versión dinámica: subís y bajás la cadera en rango corto y rápido sin tocar el piso, torso alineado todo el tiempo.</p></div>
+  <div class="card" data-ex="ja-f2-tbb-1-flexiones-palmada"><img src="images/ja-f2-tbb-1-flexiones-palmada.png" alt="Flexiones con palmada"><h3>1. Flexiones con palmada</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Empuje explosivo para despegar las manos del piso y dar la palmada, aterrizaje suave con los codos listos para absorber.</p></div>
+  <div class="card" data-ex="ja-f2-tbb-2-combo-dominada"><img src="images/ja-f2-tbb-2-combo-dominada.png" alt="Combo dominada"><h3>2. Combo liberación de dominada</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Alterná entre dominada estricta y el componente de liberación/impulso, siempre controlando la bajada para proteger el hombro.</p></div>
+  <div class="card" data-ex="ja-f2-tbb-3-limpio-prensa-aerea"><img src="images/ja-f2-tbb-3-limpio-prensa-aerea.png" alt="Limpio a prensa aérea"><h3>3. Limpio a la prensa aérea</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Tirón desde el piso o la cadera hasta los hombros ("limpio"), después empuje directo arriba de la cabeza. Cadera y core estabilizan.</p></div>
+  <div class="card" data-ex="ja-f2-tbb-4-curl-biceps"><img src="images/ja-f2-tbb-4-curl-biceps.png" alt="Curl de bíceps"><h3>4. Curl de bíceps</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Codos fijos, rango completo, sin usar impulso de cadera — la velocidad viene de la contracción del bícep.</p></div>
+  <div class="card" data-ex="ja-f2-tbb-5-flexion-pike-elevada"><img src="images/ja-f2-tbb-5-flexion-pike-elevada.png" alt="Flexión pike elevada"><h3>5. Flexiones de pike elevadas</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Pies elevados, cadera alta formando una V invertida — cabeza entre los brazos, sin colapsar el cuello.</p></div>
+  <div class="card" data-ex="ja-f2-tbb-6-rana-alterna"><img src="images/ja-f2-tbb-6-rana-alterna.png" alt="Rana alterna"><h3>6. Plancha de rana alterna</h3><div class="tags"><span class="tag">Máx reps / 30s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Desde la posición de rana, alterná llevando una rodilla hacia el pecho y después la otra, cadera baja y estable.</p></div>
+  <div class="card" data-ex="ja-f2-tbb-7-plancha-lateral-dinamica"><img src="images/ja-f2-tbb-7-plancha-lateral-dinamica.png" alt="Plancha lateral dinámica"><h3>7. Plancha lateral eléctrica</h3><div class="tags"><span class="tag">Máx reps / 30s x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Versión dinámica: subís y bajás la cadera en rango corto y rápido sin tocar el piso, torso alineado todo el tiempo.</p></div>
 
     <div class="eli5" style="margin-top:30px"><b>¿Y después del día 90?</b>
   El libro recomienda no volver a entrenar con pesas en la semana de descarga final: jugá tu deporte, movete, disfrutá. Si querés medir tu salto vertical, es el mejor momento — 5 a 7 días después del último entrenamiento de piernas, con las piernas 100% descansadas.</div>
@@ -1253,7 +1231,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <h2 class="section-title">Día A — Sagital / Fuerza de empuje</h2>
   <p class="section-sub">Calentá 2 minutos con band pull-aparts livianos antes de arrancar (su "primer" estándar).</p>
 
-  <div class="card">
+  <div class="card" data-ex="gym-sentadilla">
     <div class="exfig"><img src="images/gym-sentadilla.png" alt="Sentadilla" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sentadilla con barra, vista de perfil">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <line x1="170" y1="40" x2="170" y2="230" stroke="#6b4a3e" stroke-width="1" stroke-dasharray="4 5"/>
@@ -1271,7 +1249,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">Es uno de sus 12 ejercicios esenciales: "hitea cuádriceps, glúteos y aductores, incluso isquiotibiales... es un patrón de movimiento fundamental, lo vas a necesitar para levantarte del inodoro toda tu vida" — palabras de Cavaliere. Elegí un peso que te haga fallar entre 8-10 reps para la serie de ignición.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-press-banca-mancuernas">
     <div class="exfig"><img src="images/gym-press-banca-mancuernas.png" alt="Press banca con mancuernas" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Press de banca con mancuernas, vista de perfil">
 <line x1="30" y1="232" x2="310" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <rect x="96" y="172" width="152" height="9" rx="3" fill="#3a241d" stroke="#6b4a3e" stroke-width="1.5"/>
@@ -1291,7 +1269,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">Mancuernas por sobre barra: permiten que cada hombro se mueva de forma independiente, respetando el ritmo escapular natural. Es, según él, "la mejor forma de construir el pecho, con el beneficio extra de trabajar hombro y tríceps al mismo tiempo".</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-dominadas">
     <div class="exfig"><img src="images/gym-dominadas.png" alt="Dominadas" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dominada, vista de frente">
 <line x1="70" y1="44" x2="270" y2="44" stroke="#ff4500" stroke-width="8" stroke-linecap="round"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1307,7 +1285,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">"Uno de los mejores ejercicios de espalda que existen. Exige no solo fuerza para levantar todo tu peso corporal, sino hacerlo con el torso rígido" — Cavaliere. Si todavía no llegás a hacerlas sin asistencia, usá banda elástica o la máquina asistida, pero mantené la misma técnica de fallo + rest-pause. <b>Por qué el curl de bíceps va en este mismo día:</b> espalda y bíceps trabajan juntos como músculos "de tracción" — entrenarlos separados en días consecutivos (por ejemplo espalda un día, bíceps al siguiente) deja al bíceps sin las 48hs de descanso que necesita, porque ya lo estuviste usando indirectamente acá.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-zancada">
     <div class="exfig"><img src="images/gym-zancada.png" alt="Zancada (Lunge)" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zancada, vista de perfil">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1326,7 +1304,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">La describe como "el complemento perfecto a los ejercicios de plano sagital" (sentadilla, press, remo) — trabaja estabilidad unilateral que los movimientos bilaterales no cubren.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-face-pull">
     <div class="exfig"><img src="images/gym-face-pull.png" alt="Face Pull" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Face pull con banda, vista de perfil">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1344,7 +1322,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">No es para fallar — es activación. Según Cavaliere, "no hace solo una cosa: entrena espalda alta, manguito rotador y retractores escapulares, tres zonas que casi nadie trabaja lo suficiente". Codos altos, tirá hacia la frente, aprieta omóplatos al final.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-rotacion-externa-banda">
     <div class="exfig"><img src="images/gym-rotacion-externa-banda.png" alt="Rotación externa con banda" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotación externa de hombro con banda, vista de perfil">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1365,7 +1343,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">Codo pegado al cuerpo a 90°, girás el antebrazo hacia afuera contra la banda. Cavaliere es tajante acá: "los músculos del manguito rotador son los únicos que rotan externamente el hombro — si no hacés un esfuerzo consciente por entrenar esto, no importa cómo sea el resto de tu programa, vas a tener un desbalance que no vas a poder superar".</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-curl-biceps-barra">
     <div class="exfig"><img src="images/gym-curl-biceps-barra.png" alt="Curl de bíceps con barra" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curl de bíceps con barra, vista de frente">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1383,7 +1361,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">Prefiere la barra sobre mancuernas acá específicamente porque permite cargar más peso y aprovechar la sobrecarga excéntrica controlada, algo que él señala como "el estímulo número uno detrás del crecimiento de mis bíceps". <b>Tempo correcto (corregido):</b> no es 4s/4s parejo — es 1 segundo de subida explosiva y 3 segundos de bajada controlada, para duplicar el tiempo bajo tensión sin alargar la serie de más. <b>Muñeca:</b> mantenela en ligera extensión (doblada hacia atrás unos 15-20°) durante todo el recorrido — es la posición más fuerte biomecánicamente y mantiene la tensión en el bíceps en vez de escaparse al antebrazo. Evitá las curl de concentración: según él son "de bajo rendimiento", preferí siempre esta variante con barra o EZ bar si te molesta la muñeca. <b>Para estirar la serie de ignición:</b> cuando falles con técnica estricta, podés sumar 2-3 repeticiones más con un "cheat controlado" — un leve impulso de cadera hacia adelante, pero solo hasta que tu espalda llegue a la vertical, nunca inclinándote hacia atrás más allá de eso.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-chin-up-curl">
     <div class="exfig"><img src="images/gym-chin-up-curl.png" alt="Curl en dominada (Chin-Up Curl)" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curl en dominada, vista de frente">
 <line x1="70" y1="48" x2="270" y2="48" stroke="#ff4500" stroke-width="8" stroke-linecap="round"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1412,7 +1390,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <h2 class="section-title">Día B — Frontal / Fuerza de tracción</h2>
   <p class="section-sub">Mismo calentamiento: 2 minutos de band pull-aparts livianos.</p>
 
-  <div class="card">
+  <div class="card" data-ex="gym-peso-muerto">
     <div class="exfig"><img src="images/gym-peso-muerto.png" alt="Peso muerto" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peso muerto, vista de perfil">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1430,7 +1408,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">"No hay mejor ejercicio para la cadena posterior que el peso muerto. Entrena el patrón de bisagra de cadera, uno que vas a necesitar dominar no solo para el levantamiento, sino para la vida diaria" — Cavaliere. Si preferís cuidar más la zona lumbar, la variante rumana (piernas semi-rígidas) es igual de válida para este objetivo.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-press-militar-mancuerna">
     <div class="exfig"><img src="images/gym-press-militar-mancuerna.png" alt="Press militar con mancuerna" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Press militar con mancuernas, vista de frente">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1451,7 +1429,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">Una mancuerna por vez en vez de las dos juntas — según él, "tenés mejor chance de alinear las articulaciones apropiadamente" que con el press bilateral tradicional.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-remo-barra">
     <div class="exfig"><img src="images/gym-remo-barra.png" alt="Remo con barra" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Remo con barra, vista de perfil">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1471,7 +1449,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">La clave según Cavaliere: "tenés que llevar las caderas hacia atrás para evitar simplemente inclinarte hacia adelante, lo que le pone estrés excesivo a la espalda baja". Bisagra de cadera primero, después remás.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-flexiones">
     <div class="exfig"><img src="images/gym-flexiones.png" alt="Flexiones (variación desafiante)" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flexión de brazos, vista de perfil">
 <line x1="30" y1="232" x2="310" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <line x1="132" y1="160" x2="302" y2="222" stroke="#6b4a3e" stroke-width="1.5" stroke-dasharray="5 5"/>
@@ -1488,7 +1466,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">Su consejo es simple pero importante: "encontrá el nivel de dificultad correcto de la flexión — si buscás ganancias de hipertrofia, necesitás una variante que realmente te desafíe". Si las flexiones normales ya no te cuestan, elevá los pies o agregá una pausa de 2 segundos abajo.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-face-pull">
     <div class="exfig"><img src="images/gym-face-pull.png" alt="Face Pull" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Face pull con banda, vista de perfil">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1506,7 +1484,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">Mismo ejercicio que el Día A — la salud de hombro se entrena las 2 sesiones, no una sola vez por semana, siguiendo la misma lógica de frecuencia que aplica al resto del cuerpo.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-rotacion-externa-banda">
     <div class="exfig"><img src="images/gym-rotacion-externa-banda.png" alt="Rotación externa con banda" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotación externa de hombro con banda, vista de perfil">
 <line x1="40" y1="232" x2="300" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <g fill="none" stroke="#F3E9E4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -1527,7 +1505,7 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
     <p class="tips">Repetido intencionalmente del Día A — es el ejercicio que Cavaliere marca como no-negociable en cualquier programa, así que va en las dos sesiones semanales.</p>
   </div>
 
-  <div class="card">
+  <div class="card" data-ex="gym-extension-triceps-acostado">
     <div class="exfig"><img src="images/gym-extension-triceps-acostado.png" alt="Extensión de tríceps acostado" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><svg class="exdraw" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Extensión de tríceps acostado, vista de perfil">
 <line x1="30" y1="232" x2="310" y2="232" stroke="#6b4a3e" stroke-width="2"/>
 <rect x="104" y="174" width="150" height="9" rx="3" fill="#3a241d" stroke="#6b4a3e" stroke-width="1.5"/>
@@ -1568,12 +1546,12 @@ footer{text-align:center; color:var(--text-faint); font-family:'Inter',sans-seri
   <h2 class="section-title">Elongación y Movilidad</h2>
   <p class="section-sub">Rutina semanal de flexibilidad activa y descompresión, después de entrenamientos intensos.</p>
 
-  <div class="card"><img src="images/couch-stretch.png" alt="Couch stretch"><h3>Couch Stretch</h3><div class="tags"><span class="tag">2 x 60–90s x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Estiramiento clásico de KneesOverToesGuy para el psoas y cuádriceps. Cadera del lado que estirás debe quedar por debajo (no adelantada), apretá el glúteo para profundizar sin forzar la lumbar.</p></div>
-  <div class="card"><img src="images/movilidad-rotaciones-toracicas.png" alt="Rotaciones torácicas"><h3>Rotaciones torácicas (90/90)</h3><div class="tags"><span class="tag">2 x 8 x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera fija en el piso, rotá solo desde la espalda alta llevando el brazo hacia atrás siguiendo la mirada. Movimiento lento, sin rebotes.</p></div>
-  <div class="card"><img src="images/movilidad-perro-boca-abajo.png" alt="Perro boca abajo"><h3>Perro boca abajo (descompresión)</h3><div class="tags"><span class="tag">3 x 30–45s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Empujá el piso con las manos para alargar la columna, talones buscando el piso sin forzar. Ideal para descomprimir después de sentadillas y saltos pesados.</p></div>
-  <div class="card"><img src="images/movilidad-tobillo.png" alt="Movilidad de tobillo"><h3>Rodilla al frente (dorsiflexión)</h3><div class="tags"><span class="tag">2 x 10 x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Talón siempre pegado al piso, empujá la rodilla hacia adelante sobre el pie. Mejora el rango sin el cual no hay buena técnica de aterrizaje.</p></div>
-  <div class="card"><img src="images/movilidad-isquios.png" alt="Estiramiento de isquios"><h3>Isquiotibiales activo (pierna elevada)</h3><div class="tags"><span class="tag">2 x 45s x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Pierna apoyada en una superficie a la altura de la cadera, espalda recta inclinándote desde la cadera.</p></div>
-  <div class="card"><img src="images/movilidad-foam-roller-cuadriceps.png" alt="Foam roller cuádriceps"><h3>Foam roller — cuádriceps/gemelos</h3><div class="tags"><span class="tag">1–2 min x zona</span></div><span class="tips-label">Tips Pro</span><p class="tips">Pasadas lentas, pausando 15–20s en puntos de mayor tensión sin llegar a dolor agudo. Ayuda a la recuperación entre sesiones de salto intensas.</p></div>
+  <div class="card" data-ex="couch-stretch"><img src="images/couch-stretch.png" alt="Couch stretch"><h3>Couch Stretch</h3><div class="tags"><span class="tag">2 x 60–90s x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Estiramiento clásico de KneesOverToesGuy para el psoas y cuádriceps. Cadera del lado que estirás debe quedar por debajo (no adelantada), apretá el glúteo para profundizar sin forzar la lumbar.</p></div>
+  <div class="card" data-ex="movilidad-rotaciones-toracicas"><img src="images/movilidad-rotaciones-toracicas.png" alt="Rotaciones torácicas"><h3>Rotaciones torácicas (90/90)</h3><div class="tags"><span class="tag">2 x 8 x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Cadera fija en el piso, rotá solo desde la espalda alta llevando el brazo hacia atrás siguiendo la mirada. Movimiento lento, sin rebotes.</p></div>
+  <div class="card" data-ex="movilidad-perro-boca-abajo"><img src="images/movilidad-perro-boca-abajo.png" alt="Perro boca abajo"><h3>Perro boca abajo (descompresión)</h3><div class="tags"><span class="tag">3 x 30–45s</span></div><span class="tips-label">Tips Pro</span><p class="tips">Empujá el piso con las manos para alargar la columna, talones buscando el piso sin forzar. Ideal para descomprimir después de sentadillas y saltos pesados.</p></div>
+  <div class="card" data-ex="movilidad-tobillo"><img src="images/movilidad-tobillo.png" alt="Movilidad de tobillo"><h3>Rodilla al frente (dorsiflexión)</h3><div class="tags"><span class="tag">2 x 10 x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Talón siempre pegado al piso, empujá la rodilla hacia adelante sobre el pie. Mejora el rango sin el cual no hay buena técnica de aterrizaje.</p></div>
+  <div class="card" data-ex="movilidad-isquios"><img src="images/movilidad-isquios.png" alt="Estiramiento de isquios"><h3>Isquiotibiales activo (pierna elevada)</h3><div class="tags"><span class="tag">2 x 45s x lado</span></div><span class="tips-label">Tips Pro</span><p class="tips">Pierna apoyada en una superficie a la altura de la cadera, espalda recta inclinándote desde la cadera.</p></div>
+  <div class="card" data-ex="movilidad-foam-roller-cuadriceps"><img src="images/movilidad-foam-roller-cuadriceps.png" alt="Foam roller cuádriceps"><h3>Foam roller — cuádriceps/gemelos</h3><div class="tags"><span class="tag">1–2 min x zona</span></div><span class="tips-label">Tips Pro</span><p class="tips">Pasadas lentas, pausando 15–20s en puntos de mayor tensión sin llegar a dolor agudo. Ayuda a la recuperación entre sesiones de salto intensas.</p></div>
 </section>
 
 <!-- ===================== BÁSQUET ===================== -->
@@ -1771,6 +1749,29 @@ document.querySelectorAll('[data-back]').forEach(btn=>{
     window.scrollTo(0,0);
   });
 });
+
+// ---- Video del ejercicio: si existe images/<nombre>.mp4, reemplaza foto y dibujo ----
+function cargarVideosDeEjercicios(){
+  document.querySelectorAll('.card[data-ex]').forEach(card => {
+    if(card.dataset.vidChecked) return;
+    card.dataset.vidChecked = '1';
+    const nombre = card.dataset.ex;
+    const v = document.createElement('video');
+    v.className = 'exvid';
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+    v.setAttribute('muted',''); v.setAttribute('loop',''); v.setAttribute('playsinline','');
+    v.setAttribute('aria-label', 'Video del ejercicio ' + nombre.replace(/-/g,' '));
+    v.addEventListener('loadeddata', () => {
+      card.classList.add('has-video');
+      card.insertBefore(v, card.firstChild);
+      const intento = v.play();
+      if(intento && intento.catch) intento.catch(() => { v.controls = true; });
+    }, {once:true});
+    v.addEventListener('error', () => { v.removeAttribute('src'); }, {once:true});
+    v.src = 'images/' + nombre + '.mp4';
+  });
+}
+cargarVideosDeEjercicios();
 
 // ---- Bloques plegables (.porque) ----
 document.querySelectorAll('.porque-toggle').forEach(btn=>{
@@ -2484,26 +2485,26 @@ const EXERCISE_DB = [
   {name:"Foam roller — cuádriceps/gemelos", tab:"Movilidad", images:["images/movilidad-foam-roller-cuadriceps.png"], source:SRC_GENERAL,
    desc:"Pasadas lentas del rodillo sobre el músculo, pausando 15-20 segundos en los puntos de mayor tensión que encuentres, sin llegar a dolor agudo (una molestia tolerable está bien, dolor punzante no). Ayuda a la recuperación entre sesiones de salto intensas, 1-2 minutos por zona."},
 
-  // ---------- BÁSICO — Despertar el cuerpo (mañana) ----------
-  {name:"Círculos de cuello", tab:"Básico · Despertar el cuerpo", images:["images/mov-cuello.png"], source:SRC_CARS,
+  // ---------- BÁSICO — CARs (mañana) ----------
+  {name:"Círculos de cuello", tab:"Básico · CARs", images:["images/mov-cuello.png"], source:SRC_CARS,
    desc:"Cuello: 3 círculos lentos por lado, sentado o parado. Mentón al pecho, oreja al hombro, nuca atrás y la otra oreja, dibujando un círculo completo. Los hombros quedan quietos: si se mueven, estás compensando con el trapecio. Si algún punto pincha, rodeá esa zona en lugar de pasar por ella. Primer movimiento de la rutina de la mañana."},
-  {name:"Gato y camello", tab:"Básico · Despertar el cuerpo", images:["images/mov-gato-camello.png"], source:SRC_CARS,
+  {name:"Gato y camello", tab:"Básico · CARs", images:["images/mov-gato-camello.png"], source:SRC_CARS,
    desc:"En cuatro patas, manos debajo de los hombros y rodillas debajo de la cadera: 10 repeticiones. Redondeás la espalda hacia arriba metiendo el mentón (gato) y después la hundís llevando el pecho adelante y la mirada arriba (camello), vértebra por vértebra y sin golpes. Es el movimiento que genera calor en la rutina de la mañana, por eso va segundo y no al final."},
-  {name:"Círculo de hombro (CARs)", tab:"Básico · Despertar el cuerpo", images:["images/mov-hombro-cars.png"], source:SRC_CARS,
+  {name:"Círculo de hombro (CARs)", tab:"Básico · CARs", images:["images/mov-hombro-cars.png"], source:SRC_CARS,
    desc:"Parado, un brazo estirado al frente con el puño cerrado: 3 círculos por brazo en cada dirección. Subís el brazo pegado a la oreja, lo llevás hacia atrás lo más lejos posible, bajás por detrás del cuerpo y volvés al frente. La regla es que el resto del cuerpo no se mueve: si para llegar atrás tenés que arquear la espalda o girar el torso, ese es el límite real del hombro y ahí es donde se trabaja."},
-  {name:"Rotación torácica en cuadrupedia", tab:"Básico · Despertar el cuerpo", images:["images/mov-rotacion-toracica.png"], source:SRC_CARS,
+  {name:"Rotación torácica en cuadrupedia", tab:"Básico · CARs", images:["images/mov-rotacion-toracica.png"], source:SRC_CARS,
    desc:"En cuatro patas con una mano en la nuca: 5 por lado. Llevás el codo hacia abajo buscando el brazo de apoyo y después abrís girando hasta que el codo apunte al techo, siguiendo con la mirada. La cadera queda cuadrada y quieta — el giro sale de la espalda alta, no de la zona lumbar."},
-  {name:"Círculo de cadera (CARs)", tab:"Básico · Despertar el cuerpo", images:["images/mov-cadera-cars.png"], source:SRC_CARS,
+  {name:"Círculo de cadera (CARs)", tab:"Básico · CARs", images:["images/mov-cadera-cars.png"], source:SRC_CARS,
    desc:"En cuatro patas: 3 círculos por pierna en cada dirección. Llevás una rodilla al pecho, la abrís hacia el costado lo más alto que puedas, seguís hacia atrás y volvés al inicio, con la rodilla doblada todo el tiempo. La espalda queda quieta: si la cadera se va de lado o la lumbar se arquea para que la pierna llegue más alto, achicá el círculo."},
-  {name:"Círculos de tobillo", tab:"Básico · Despertar el cuerpo", images:["images/mov-tobillos.png"], source:SRC_CARS,
+  {name:"Círculos de tobillo", tab:"Básico · CARs", images:["images/mov-tobillos.png"], source:SRC_CARS,
    desc:"Sentado con una pierna estirada al frente: 10 círculos lentos y grandes por pie, llegando al final del recorrido en cada punto — punta bien estirada, punta bien hacia vos y los dos costados. La rodilla no se mueve. Es la articulación que más se abandona y de la que depende aterrizar bien."},
-  {name:"Sentadilla profunda sostenida", tab:"Básico · Despertar el cuerpo", images:["images/mov-sentadilla-profunda.png"], source:SRC_CARS,
+  {name:"Sentadilla profunda sostenida", tab:"Básico · CARs", images:["images/mov-sentadilla-profunda.png"], source:SRC_CARS,
    desc:"Pies al ancho de los hombros: bajás todo lo que puedas manteniendo los talones en el piso y te quedás 60 segundos, balanceándote suave de lado a lado y empujando las rodillas hacia afuera con los codos. Va última en la rutina de la mañana a propósito: ya entraste en calor, que es cuando una posición sostenida sirve. Si los talones se levantan, poné algo de 2-3 cm debajo y sacale altura con las semanas."},
-  {name:"Círculo de codo (CARs)", tab:"Básico · Despertar el cuerpo", images:["images/mov-codo.png"], source:SRC_CARS,
+  {name:"Círculo de codo (CARs)", tab:"Básico · CARs", images:["images/mov-codo.png"], source:SRC_CARS,
    desc:"Brazo estirado al frente a la altura del hombro con la palma hacia arriba: 5 repeticiones por brazo. Flexionás el codo llevando la mano al hombro y volvés a estirar, girando la palma en cada repetición — arriba al flexionar, abajo al estirar. El brazo de arriba no se mueve: si el codo baja o se va para el costado, estás moviendo el hombro. Parece menor, pero el codo es la articulación que paga cuando hacés dominadas y press con poco rango."},
-  {name:"Círculo de muñeca (CARs)", tab:"Básico · Despertar el cuerpo", images:["images/mov-muneca.png"], source:SRC_CARS,
+  {name:"Círculo de muñeca (CARs)", tab:"Básico · CARs", images:["images/mov-muneca.png"], source:SRC_CARS,
    desc:"Brazo estirado al frente con el puño cerrado y firme: 5 círculos por mano en cada dirección. Llegás al final del recorrido en los cuatro puntos — muñeca bien abajo, bien arriba y a los dos costados — con el antebrazo quieto. El puño cerrado no es un detalle: obliga a la muñeca a trabajar con tensión en vez de colgar."},
-  {name:"Dedos del pie (CARs)", tab:"Básico · Despertar el cuerpo", images:["images/mov-dedos-pie.png"], source:SRC_CARS,
+  {name:"Dedos del pie (CARs)", tab:"Básico · CARs", images:["images/mov-dedos-pie.png"], source:SRC_CARS,
    desc:"Parado o sentado con la planta apoyada: 10 repeticiones por pie. Levantás todos los dedos lo más alto posible manteniendo la planta en el piso, después los curvás hacia abajo, y después intentás abrirlos y separarlos entre sí. Es la parte del cuerpo más abandonada: los dedos viven 16 horas al día apretados en una zapatilla, y el agarre del pie es lo primero que falla al frenar y cambiar de dirección."},
   // ---------- BÁSQUET — Rutina de 60 minutos ----------
   {name:"Bloque 1 — Entrar en calor tirando", tab:"Básquet · Rutina 60 min", images:[], source:SRC_TRIPLE,
